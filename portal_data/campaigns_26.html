@@ -1,0 +1,359 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="4eYXNwy1y6UettEstd0VRxVgwQp31v0BGyzN812M">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="4eYXNwy1y6UettEstd0VRxVgwQp31v0BGyzN812M" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Collaboration Outreach 10</h1>
+                                            <div class="flex gap-2">
+                                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/26/send-now"
+                      onsubmit="return confirm('Send emails now to all unsent recipients?')">
+                    <input type="hidden" name="_token" value="4eYXNwy1y6UettEstd0VRxVgwQp31v0BGyzN812M" autocomplete="off">                    <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
+                        ▶ Send Now
+                    </button>
+                </form>
+                <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/26/pause"
+                      onsubmit="return confirm('Pause this campaign? Follow-ups will be held until you resume.')">
+                    <input type="hidden" name="_token" value="4eYXNwy1y6UettEstd0VRxVgwQp31v0BGyzN812M" autocomplete="off">                    <button type="submit" class="bg-yellow-500 text-white px-4 py-2 rounded-lg text-sm hover:bg-yellow-600">
+                        Pause
+                    </button>
+                </form>
+                                    <a href="https://outreach.justdigitalgurus.com/campaigns/26/edit" class="border px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50">Edit</a>
+        </div>
+                                    </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl shadow p-4 text-center">
+            <div class="text-xs text-gray-500 mb-1">Total Recipients</div>
+            <div class="text-2xl font-bold text-gray-700">20</div>
+        </div>
+                <div class="bg-white rounded-xl shadow p-4 text-center">
+            <div class="text-xs text-gray-500 mb-1">Emails Sent</div>
+            <div class="text-2xl font-bold text-indigo-600">20</div>
+        </div>
+                <div class="bg-white rounded-xl shadow p-4 text-center">
+            <div class="text-xs text-gray-500 mb-1">Replies Received</div>
+            <div class="text-2xl font-bold text-green-600">0</div>
+        </div>
+                <div class="bg-white rounded-xl shadow p-4 text-center">
+            <div class="text-xs text-gray-500 mb-1">Follow-ups Active</div>
+            <div class="text-2xl font-bold text-yellow-600">14</div>
+        </div>
+            </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <div class="bg-white rounded-xl shadow p-5 space-y-3 text-sm">
+            <h2 class="font-semibold text-gray-700 border-b pb-2">Campaign Details</h2>
+            <div>
+                <span class="text-gray-500">Status:</span>
+                                <span class="ml-1 px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-700">Active</span>
+            </div>
+            <div>
+                <span class="text-gray-500">Send From:</span>
+                                    <span class="ml-1 font-medium text-gray-700">olivia@rankboostagency.com</span>
+                    <span class="text-gray-400 text-xs">(Team Outreach)</span>
+                            </div>
+            <div>
+                <span class="text-gray-500">Primary Template:</span>
+                <a href="https://outreach.justdigitalgurus.com/templates/2/preview" class="ml-1 text-indigo-600 hover:underline">
+                    Collaboration Outreach
+                </a>
+            </div>
+            <div>
+                <span class="text-gray-500">Follow-up Sequence:</span>
+                                    <ul class="mt-1 ml-4 space-y-1">
+                                                <li class="text-gray-600">
+                            1. Collaboration Outreach - Follow Up
+                            <span class="text-gray-400">(day 3)</span>
+                        </li>
+                                            </ul>
+                            </div>
+            <div class="pt-2 flex flex-col gap-2">
+                <a href="https://outreach.justdigitalgurus.com/campaigns/26/recipients"
+                   class="block text-center border rounded-lg py-2 text-sm text-gray-700 hover:bg-gray-50">
+                    Manage Recipients (20)
+                </a>
+                <a href="https://outreach.justdigitalgurus.com/campaigns/26/threads"
+                   class="block text-center border rounded-lg py-2 text-sm text-indigo-700 hover:bg-indigo-50">
+                    View Tracking / Threads
+                </a>
+                <a href="https://outreach.justdigitalgurus.com/campaigns/26/analytics"
+                   class="block text-center border rounded-lg py-2 text-sm text-gray-700 hover:bg-gray-50">
+                    Analytics
+                </a>
+
+                
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/26/stop-all-followups"
+                      onsubmit="return confirm('Stop ALL pending follow-ups for every recipient in this campaign?')">
+                    <input type="hidden" name="_token" value="4eYXNwy1y6UettEstd0VRxVgwQp31v0BGyzN812M" autocomplete="off">                    <button type="submit"
+                            class="w-full text-center border border-red-200 rounded-lg py-2 text-sm text-red-500 hover:bg-red-50 transition">
+                        Stop All Follow-ups (14 active)
+                    </button>
+                </form>
+                
+                
+                <div x-data="{ open: false }" class="mt-1">
+                    <button type="button" @click="open = !open"
+                            class="w-full text-center border border-dashed border-gray-300 rounded-lg py-2 text-sm text-gray-500 hover:border-indigo-400 hover:text-indigo-600 transition">
+                        Send Test Email
+                    </button>
+                    <div x-show="open" x-cloak class="mt-2 bg-gray-50 border rounded-lg p-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/26/test-email">
+                            <input type="hidden" name="_token" value="4eYXNwy1y6UettEstd0VRxVgwQp31v0BGyzN812M" autocomplete="off">                            <div class="mb-2">
+                                <input type="email" name="test_email" placeholder="your@email.com"
+                                       value="teamseo.jdg@gmail.com"
+                                       class="w-full border rounded px-3 py-1.5 text-sm" required>
+                            </div>
+                            <div class="mb-2">
+                                <input type="text" name="test_name" placeholder="Your Name (optional)"
+                                       value="seo team"
+                                       class="w-full border rounded px-3 py-1.5 text-sm">
+                            </div>
+                            <button type="submit"
+                                    class="w-full bg-indigo-600 text-white rounded px-3 py-1.5 text-sm hover:bg-indigo-700">
+                                Send Test
+                            </button>
+                        </form>
+                        <p class="text-xs text-gray-400 mt-2">Uses your primary template with sample data. No tracking.</p>
+                                                    <p class="text-xs text-gray-400 mt-1">
+                                Sending via <strong>olivia@rankboostagency.com</strong>.
+                                If you get an auth error, update the password in
+                                <a href="https://outreach.justdigitalgurus.com/email-accounts/2/edit" class="underline text-indigo-400">Email Accounts</a>.
+                            </p>
+                                            </div>
+                </div>
+            </div>
+        </div>
+
+        
+        <div class="lg:col-span-2 bg-white rounded-xl shadow overflow-hidden">
+            <div class="px-5 py-4 border-b flex items-center justify-between">
+                <h2 class="font-semibold text-gray-700">Recent Email Threads</h2>
+                <a href="https://outreach.justdigitalgurus.com/campaigns/26/threads" class="text-sm text-indigo-600 hover:underline">View all</a>
+            </div>
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                    <tr>
+                        <th class="px-5 py-3 text-left">Recipient</th>
+                        <th class="px-5 py-3 text-left">Stage</th>
+                        <th class="px-5 py-3 text-left">Status</th>
+                        <th class="px-5 py-3 text-left">Sent</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">CDN Solutions</div>
+                            <div class="text-gray-400 text-xs">contact@cdnsol.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">DOIT Software</div>
+                            <div class="text-gray-400 text-xs">contact@doit.software</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">JayDevs</div>
+                            <div class="text-gray-400 text-xs">contact@jaydevs.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">DreamSoft4u</div>
+                            <div class="text-gray-400 text-xs">enquiry@dreamsoft4u.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">Bertoni Solutions</div>
+                            <div class="text-gray-400 text-xs">hello@bertonisolutions.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-orange-100 text-orange-700">Bounced</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">Brilworks</div>
+                            <div class="text-gray-400 text-xs">hello@brilworks.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">Coders Link</div>
+                            <div class="text-gray-400 text-xs">hello@coderslink.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-orange-100 text-orange-700">Bounced</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">CONTUS Tech</div>
+                            <div class="text-gray-400 text-xs">hello@contus.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-orange-100 text-orange-700">Bounced</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">Empat</div>
+                            <div class="text-gray-400 text-xs">hello@empat.tech</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-5 py-2">
+                            <div class="font-medium">Mastering Backend</div>
+                            <div class="text-gray-400 text-xs">hello@masteringbackend.com</div>
+                        </td>
+                        <td class="px-5 py-2 text-gray-500">
+                             Primary
+                                                    </td>
+                        <td class="px-5 py-2">
+                                                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-orange-100 text-orange-700">Bounced</span>
+                        </td>
+                        <td class="px-5 py-2 text-gray-400">1 month ago</td>
+                    </tr>
+                                    </tbody>
+            </table>
+        </div>
+    </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

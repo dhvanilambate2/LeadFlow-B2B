@@ -1,0 +1,537 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Analytics — Collaboration Outreach 27</h1>
+                                            <a href="https://outreach.justdigitalgurus.com/campaigns/45" class="border px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+            Back to Campaign
+        </a>
+                                    </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+                <div class="bg-white rounded-xl shadow p-5">
+            <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Sent</div>
+            <div class="text-3xl font-bold text-gray-800">20</div>
+            <div class="text-xs text-gray-400 mt-1">20 recipients</div>
+        </div>
+                <div class="bg-white rounded-xl shadow p-5">
+            <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Open Rate</div>
+            <div class="text-3xl font-bold text-indigo-600">25%</div>
+            <div class="text-xs text-gray-400 mt-1">5 opened</div>
+        </div>
+                <div class="bg-white rounded-xl shadow p-5">
+            <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Reply Rate</div>
+            <div class="text-3xl font-bold text-green-600">0%</div>
+            <div class="text-xs text-gray-400 mt-1">0 replied</div>
+        </div>
+                <div class="bg-white rounded-xl shadow p-5">
+            <div class="text-xs text-gray-400 uppercase tracking-wide mb-1">Bounced</div>
+            <div class="text-3xl font-bold text-orange-500">0</div>
+            <div class="text-xs text-gray-400 mt-1">0 unsubscribed</div>
+        </div>
+            </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+
+        
+        <div class="bg-white rounded-xl shadow p-6">
+            <h2 class="font-semibold text-gray-700 mb-4">Email Funnel</h2>
+                        <div class="space-y-3">
+                                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-600">Sent</span>
+                        <span class="font-medium text-gray-800">20</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div class="bg-indigo-500 h-2.5 rounded-full" style="width: 100%"></div>
+                    </div>
+                </div>
+                                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-600">Opened</span>
+                        <span class="font-medium text-gray-800">5</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div class="bg-blue-400 h-2.5 rounded-full" style="width: 25%"></div>
+                    </div>
+                </div>
+                                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-600">Replied</span>
+                        <span class="font-medium text-gray-800">0</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div class="bg-green-500 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-600">Unsubscribed</span>
+                        <span class="font-medium text-gray-800">0</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div class="bg-red-400 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                                <div>
+                    <div class="flex justify-between text-sm mb-1">
+                        <span class="text-gray-600">Bounced</span>
+                        <span class="font-medium text-gray-800">0</span>
+                    </div>
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div class="bg-orange-400 h-2.5 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+                            </div>
+        </div>
+
+        
+        <div class="bg-white rounded-xl shadow p-6">
+            <h2 class="font-semibold text-gray-700 mb-4">Follow-up Sequence</h2>
+                        <div class="space-y-4">
+                                <div>
+                    <div class="text-sm font-medium text-gray-700 mb-1">Follow-up 1 (day 3)</div>
+                    <div class="flex gap-3 text-xs">
+                        <span class="px-2 py-1 rounded bg-green-100 text-green-700">0 sent</span>
+                        <span class="px-2 py-1 rounded bg-blue-100 text-blue-700">20 pending</span>
+                        <span class="px-2 py-1 rounded bg-gray-100 text-gray-600">0 cancelled</span>
+                    </div>
+                </div>
+                            </div>
+                    </div>
+    </div>
+
+    
+    <div class="bg-white rounded-xl shadow p-6 mb-6">
+        <h2 class="font-semibold text-gray-700 mb-4">Daily Send Volume</h2>
+                        <div class="flex items-end gap-1 h-24 overflow-x-auto">
+                        <div class="flex flex-col items-center gap-1 min-w-[32px]" title="2026-07-27: 20">
+                <div class="text-xs text-gray-400">20</div>
+                <div class="bg-indigo-500 rounded-t w-full" style="height: 72px"></div>
+                <div class="text-xs text-gray-400 rotate-45 origin-left" style="font-size:9px;">Jul 27</div>
+            </div>
+                    </div>
+            </div>
+
+    
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+        <div class="px-6 py-4 border-b">
+            <h2 class="font-semibold text-gray-700">All Threads</h2>
+        </div>
+        <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                <tr>
+                    <th class="px-6 py-3 text-left">Recipient</th>
+                    <th class="px-6 py-3 text-left">Sent</th>
+                    <th class="px-6 py-3 text-left">Opened</th>
+                    <th class="px-6 py-3 text-left">Opens</th>
+                    <th class="px-6 py-3 text-left">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Empist</div>
+                        <div class="text-gray-400 text-xs">info@empist.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-green-600 font-medium">2 weeks ago</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        3×
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Hubbard Street Technology</div>
+                        <div class="text-gray-400 text-xs">info@hubbard.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-green-600 font-medium">2 weeks ago</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        1×
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">HubSpire</div>
+                        <div class="text-gray-400 text-xs">info@hubspire.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-green-600 font-medium">2 weeks ago</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        1×
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Hyperlink InfoSystem</div>
+                        <div class="text-gray-400 text-xs">info@hyperlinkinfosystem.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">NY Capital Tech</div>
+                        <div class="text-gray-400 text-xs">info@nycapitaltech.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">OSG USA (Naperville)</div>
+                        <div class="text-gray-400 text-xs">info@osgusa.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Power Consulting</div>
+                        <div class="text-gray-400 text-xs">info@powerconsulting.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Shartega IT</div>
+                        <div class="text-gray-400 text-xs">info@shartega.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">SJ Innovation</div>
+                        <div class="text-gray-400 text-xs">info@sjinnovation.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">TekRevol</div>
+                        <div class="text-gray-400 text-xs">info@tekrevol.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">XL.net</div>
+                        <div class="text-gray-400 text-xs">jonathan@xl.net</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Exigent Technologies</div>
+                        <div class="text-gray-400 text-xs">learnmore@exigent.net</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">PCNation</div>
+                        <div class="text-gray-400 text-xs">pcnationcares@pcnation.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Agicent</div>
+                        <div class="text-gray-400 text-xs">sales@agicent.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Agility Networks</div>
+                        <div class="text-gray-400 text-xs">sales@agilitynetworks.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-green-600 font-medium">2 weeks ago</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        2×
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Software Pro Digital</div>
+                        <div class="text-gray-400 text-xs">sales@softwareprodigital.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">MTUSA</div>
+                        <div class="text-gray-400 text-xs">service@mtusa.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">K2 Services</div>
+                        <div class="text-gray-400 text-xs">sue.keno@k2services.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-green-600 font-medium">2 weeks ago</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        1×
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Sparx IT Solutions</div>
+                        <div class="text-gray-400 text-xs">sumit@sparxit.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">INNYC IT</div>
+                        <div class="text-gray-400 text-xs">support@innycit.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 text-xs">Jul 27, 7:09 am</td>
+                    <td class="px-6 py-3 text-xs">
+                                                    <span class="text-gray-300">Not opened</span>
+                                            </td>
+                    <td class="px-6 py-3 text-gray-600 text-xs font-mono">
+                        —
+                    </td>
+                    <td class="px-6 py-3">
+                        <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                            </td>
+                </tr>
+                            </tbody>
+        </table>
+    </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

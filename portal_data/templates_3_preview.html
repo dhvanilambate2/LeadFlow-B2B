@@ -1,0 +1,733 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Preview: Collaboration Outreach - Follow Up</h1>
+                                            <a href="https://outreach.justdigitalgurus.com/templates/3/edit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">Edit</a>
+                                    </div>
+            
+            <div class="max-w-3xl space-y-5">
+
+        
+        <div class="bg-white rounded-xl shadow p-5">
+            <form method="GET" action="https://outreach.justdigitalgurus.com/templates/3/preview" class="flex items-end gap-3">
+                <div class="flex-1">
+                    <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Preview with recipient</label>
+                    <select name="recipient_id" class="w-full border rounded-lg px-3 py-2 text-sm">
+                        <option value="">— Sample data (John Doe) —</option>
+                                                    <option value="16" >
+                                11outof11 &lt;angela@11outof11.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="17" >
+                                Big Ideas for Small Business &lt;barbara@bigideasforsmallbusiness.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="18" >
+                                Business.com &lt;editorial@business.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="19" >
+                                100 Pound Social &lt;hello@100poundsocial.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="20" >
+                                2Point Agency &lt;hello@2pointagency.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="21" >
+                                AgencyAnalytics &lt;hello@agencyanalytics.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="22" >
+                                Artemis Marketing &lt;hello@artemis.marketing&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="23" >
+                                Bloom House Marketing &lt;hello@bloomhousemarketing.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="24" >
+                                Boss Project &lt;hello@bossproject.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="25" >
+                                Genetech Solutions &lt;hello@genetechsolutions.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="26" >
+                                AnswerNet &lt;info@answernet.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="27" >
+                                Arraytics &lt;info@arraytics.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="28" >
+                                BoxCrush &lt;info@boxcrush.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="29" >
+                                Branding Los Angeles &lt;info@brandinglosangeles.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="30" >
+                                Workhuman Blog &lt;media@workhuman.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="31" >
+                                99designs &lt;press@99designs.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="32" >
+                                Awesomic &lt;roman@awesomic.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="33" >
+                                Abstrakt Marketing Group &lt;sales@abstraktmg.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="34" >
+                                Cazbah &lt;sales@cazbah.net&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="35" >
+                                CodeinWP &lt;suppport@codeinwp.com&gt; — Collaboration Outreach 1
+                            </option>
+                                                    <option value="39" >
+                                Cultivated Culture &lt;austin@cultivatedculture.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="40" >
+                                Forge and Smith &lt;contact@forgeandsmith.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="41" >
+                                OTS News &lt;editorial@otsnews.co.uk&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="42" >
+                                Creative Bloq &lt;hello@creativebloq.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="43" >
+                                Databox &lt;hello@databox.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="44" >
+                                Girl Power Talk &lt;hello@girlpowertalk.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="45" >
+                                Crazy Egg &lt;help@crazyegg.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="46" >
+                                Codepoet LLC &lt;info@codepoetllc.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="47" >
+                                Corporate Vision Magazine &lt;info@corporatevision-news.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="48" >
+                                Cutting Edge PR &lt;info@cuttingedgepr.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="49" >
+                                Data Street Marketing &lt;info@datastreetmarketing.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="50" >
+                                Design Studio UI UX &lt;info@designstudiouiux.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="51" >
+                                Digital Agency Network &lt;info@digitalagencynetwork.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="52" >
+                                Digital Third Coast &lt;info@digitalthirdcoast.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="53" >
+                                DocProv &lt;info@docprov.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="54" >
+                                ForeFront Web &lt;info@forefrontweb.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="55" >
+                                crowdspring &lt;support@crowdspring.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="56" >
+                                DigitalMarketer &lt;support@digitalmarketer.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="57" >
+                                DreamHost &lt;support@dreamhost.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="58" >
+                                Communications Strategy Group (CSG) &lt;talktous@wearecsg.com&gt; — Collaboration Outreach 2
+                            </option>
+                                                    <option value="59" >
+                                Leadster &lt;contact@getleadster.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="60" >
+                                HowToStartAnLLC &lt;contact@howtostartanllc.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="61" >
+                                Gorilla Marketing &lt;david@gorillawebtactics.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="62" >
+                                Jobber &lt;hello@getjobber.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="63" >
+                                HawkSEM &lt;hello@hawksem.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="64" >
+                                Lala Communications &lt;hello@lalacommunications.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="65" >
+                                Looka &lt;hello@looka.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="66" >
+                                LivePlan &lt;help@liveplan.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="67" >
+                                Glopbe &lt;info@glopbe.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="68" >
+                                GoTechArk &lt;info@gotechark.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="69" >
+                                iMark Infotech &lt;info@imarkinfotech.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="70" >
+                                Invedus &lt;info@invedus.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="71" >
+                                IT Monks Agency &lt;info@itmonks.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="72" >
+                                Leading Response &lt;info@leadingresponse.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="73" >
+                                Holicky Corporation &lt;jason@holickycorporation.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="74" >
+                                ImageWorks Creative &lt;scott@imageworkscreative.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="75" >
+                                Hootsuite &lt;support@hootsuite.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="76" >
+                                ImageKit.io &lt;support@imagekit.io&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="77" >
+                                K Design Co. &lt;support@kdesign.co&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="78" >
+                                LeadsBridge &lt;support@leadsbridge.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="79" >
+                                Bubble Seo &lt;hello@bubbleseo.com&gt; — Collaboration Outreach 3
+                            </option>
+                                                    <option value="102" >
+                                Mavlers &lt;contact@mavlers.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="103" >
+                                NAV43 &lt;contact@nav43.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="104" >
+                                Made By Factory &lt;hello@madebyfactory.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="105" >
+                                MAD Social Agency &lt;hello@madsocialagency.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="106" >
+                                Make Me Local &lt;hello@makemelocal.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="107" >
+                                MultiplyMii &lt;hello@multiplymii.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="108" >
+                                Marketing Empire Group &lt;info@marketingempiregroup.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="109" >
+                                Matellio &lt;info@matellio.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="110" >
+                                McAllister Marketing &lt;info@mcallistermarketing.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="111" >
+                                Media Search Group &lt;info@mediasearchgroup.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="112" >
+                                MonkyVision &lt;info@monkyvision.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="113" >
+                                NectarBits &lt;info@nectarbits.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="114" >
+                                NJI Media &lt;info@njimedia.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="115" >
+                                Optimized Webmedia &lt;info@optimizedwebmedia.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="116" >
+                                OutrightCRM &lt;info@outrightcrm.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="117" >
+                                PaperStreet &lt;info@paperstreet.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="118" >
+                                McClatchy &lt;marketing@mcclatchy.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="119" >
+                                LYFE Marketing &lt;shane@lyfemarketing.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="120" >
+                                MailerLite &lt;support@mailerlite.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="121" >
+                                Nextiva &lt;support@nextiva.com&gt; — Collaboration Outreach 4
+                            </option>
+                                                    <option value="122" >
+                                Single Grain &lt;contact@singlegrain.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="123" >
+                                Sachs Marketing Group &lt;eric@sachsmarketinggroup.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="124" >
+                                MicroSourcing &lt;hello@microsourcing.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="125" >
+                                Passionates &lt;hello@passionates.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="126" >
+                                PromotEdge Digital &lt;hello@promotedge.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="127" >
+                                RocketDevs &lt;hello@rocketdevs.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="128" >
+                                Simply Business &lt;hello@simplybusiness.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="129" >
+                                Qubit Labs &lt;info@qubit-labs.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="130" >
+                                Risely Marketing &lt;info@riselymarketing.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="131" >
+                                SEO Discovery &lt;info@seodiscovery.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="132" >
+                                Slaterock Automation &lt;info@slaterockautomation.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="133" >
+                                Smart Insights &lt;info@smartinsights.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="134" >
+                                Spaceotechnologies &lt;info@spaceotechnologies.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="135" >
+                                Permatech &lt;info@thepermatech.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="136" >
+                                Seattle New Media &lt;rfp@seattlenewmedia.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="137" >
+                                Ronell Smith &lt;ronell@ronellsmith.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="138" >
+                                Proweaver &lt;sales@proweaver.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="139" >
+                                REM Web Solutions &lt;sales@remwebsolutions.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="140" >
+                                CCBP &lt;support@ccbp.in&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="141" >
+                                Robly &lt;support@robly.com&gt; — Collaboration Outreach 5
+                            </option>
+                                                    <option value="142" >
+                                ZillionDesigns &lt;contact@zilliondesigns.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="143" >
+                                TKG &lt;gkarcher@tkg.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="144" >
+                                Skipp &lt;hello@skipp.dev&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="145" >
+                                Steward and Thrive &lt;hello@stewardandthrive.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="146" >
+                                tagDiv &lt;hello@tagdiv.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="147" >
+                                Spaceotechnologies &lt;info@spaceotechnologies.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="148" >
+                                SPDLoad &lt;info@spdload.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="149" >
+                                Straight North &lt;info@straightnorth.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="150" >
+                                TBH Creative &lt;info@tbhcreative.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="151" >
+                                TechRepublic &lt;info@techrepublic.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="152" >
+                                Textmagic &lt;info@textmagic.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="153" >
+                                Thrive Agency &lt;info@thriveagency.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="154" >
+                                Tiller Digital &lt;info@tillerdigital.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="155" >
+                                UY Systems &lt;info@uysys.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="156" >
+                                WebFX &lt;info@webfx.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="157" >
+                                Website Builder Expert &lt;info@websitebuilderexpert.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="158" >
+                                TheeDigital &lt;richard@theedigital.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="159" >
+                                WDCweb &lt;sales@wdcweb.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="160" >
+                                Strikingly &lt;support@strikingly.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="161" >
+                                ZenBusiness &lt;support@zenbusiness.com&gt; — Collaboration Outreach 6
+                            </option>
+                                                    <option value="162" >
+                                Serdao &lt;bonjour@serdao.fr&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="163" >
+                                Built In &lt;brooke.becher@builtin.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="164" >
+                                Codecademy &lt;contact@codecademy.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="165" >
+                                The Odin Project &lt;contact@theodinproject.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="166" >
+                                Dezven &lt;dezvengroup@gmail.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="167" >
+                                Talk To Media &lt;emily@talktomedia.co.uk&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="168" >
+                                CloudTalk &lt;hello@cloudtalk.io&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="169" >
+                                EMD Digital &lt;hello@emddigital.com.au&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="170" >
+                                VanHack Blog &lt;hello@vanhack.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="171" >
+                                Beta Test Solutions &lt;info@betatestsolutions.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="172" >
+                                Publi Web Media (PWM) &lt;info@pwm.ca&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="173" >
+                                WebFX &lt;info@webfx.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="174" >
+                                The Forage &lt;jane@theforage.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="175" >
+                                Figma &lt;jdoe@figma.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="176" >
+                                St. John&#039;s University Career Services &lt;john.smith25@stjohns.edu&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="177" >
+                                Simple Programmer &lt;john@simpleprogrammer.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="178" >
+                                UI42 &lt;martin.madeja@ui42.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="179" >
+                                Ramotion &lt;newbusiness@ramotion.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="180" >
+                                Amasty &lt;partners@amasty.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="181" >
+                                CSG &lt;talktous@wearecsg.com&gt; — Collaboration Outreach 7
+                            </option>
+                                                    <option value="182" >
+                                Toggl Hire &lt;affiliates@toggl.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="183" >
+                                4 Corner Resources &lt;connect@4cornerresources.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="184" >
+                                GeekExtreme &lt;contact@geekextreme.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="185" >
+                                Aloa &lt;hello@aloa.co&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="186" >
+                                DECODE Agency &lt;hello@decode.agency&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="187" >
+                                Intangibles Talent &lt;hello@intangiblestalent.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="188" >
+                                NeoWork &lt;hello@neowork.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="189" >
+                                O8 Agency &lt;hello@o8.agency&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="190" >
+                                Talentport &lt;hello@talentport.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="191" >
+                                We Work Remotely &lt;hello@weworkremotely.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="192" >
+                                Bacancy Technology &lt;hr@bacancytechnology.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="193" >
+                                1840 &amp; Company &lt;info@1840andco.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="194" >
+                                AdEdge Online Marketing &lt;info@adedgemarketing.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="195" >
+                                HatchWorks AI &lt;info@hatchworks.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="196" >
+                                SEO &lt;info@seo.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="197" >
+                                SyncShow &lt;info@syncshow.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="198" >
+                                VanderHouwen &lt;opportunities@vanderhouwen.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="199" >
+                                AgencyAnalytics &lt;paul.stainton@agencyanalytics.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="200" >
+                                HawkSEM &lt;sam@hawksem.com&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="201" >
+                                Mad Devs &lt;team@maddevs.io&gt; — Collaboration Outreach 8
+                            </option>
+                                                    <option value="202" >
+                                Toggl Hire &lt;affiliates@toggl.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="203" >
+                                4 Corner Resources &lt;connect@4cornerresources.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="204" >
+                                BigOhTech &lt;hello@bigohtech.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="205" >
+                                BitCot &lt;hello@bitcot.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="206" >
+                                EliteBrains &lt;hello@elitebrains.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="207" >
+                                Highcircl &lt;hello@highcircl.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="208" >
+                                Hire With Near &lt;hello@hirewithnear.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="209" >
+                                Kickresume Blog &lt;hello@kickresume.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="210" >
+                                MarketerHire &lt;hello@marketerhire.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="211" >
+                                Mayple &lt;hello@mayple.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="212" >
+                                Wajusoft &lt;hello@wajusoft.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="213" >
+                                We Work Remotely &lt;hello@weworkremotely.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="214" >
+                                AskSunday &lt;info@asksunday.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="215" >
+                                Clarion Technologies &lt;info@clariontech.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="216" >
+                                Quickly Hire &lt;info@quicklyhire.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="217" >
+                                Revelo &lt;info@revelo.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="218" >
+                                Tech Nation &lt;info@technation.io&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="219" >
+                                ThinkMobiles &lt;info@thinkmobiles.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="220" >
+                                Alpha Apex Group &lt;placements@alphaapexgroup.com&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="221" >
+                                GUVI &lt;support@guvi.in&gt; — Collaboration Outreach 9
+                            </option>
+                                                    <option value="222" >
+                                CDN Solutions &lt;contact@cdnsol.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="223" >
+                                DOIT Software &lt;contact@doit.software&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="224" >
+                                JayDevs &lt;contact@jaydevs.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="225" >
+                                DreamSoft4u &lt;enquiry@dreamsoft4u.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="226" >
+                                Bertoni Solutions &lt;hello@bertonisolutions.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="227" >
+                                Brilworks &lt;hello@brilworks.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="228" >
+                                Coders Link &lt;hello@coderslink.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="229" >
+                                CONTUS Tech &lt;hello@contus.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="230" >
+                                Empat &lt;hello@empat.tech&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="231" >
+                                Mastering Backend &lt;hello@masteringbackend.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="232" >
+                                MindK &lt;hello@mindk.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="233" >
+                                Aalpha Information Systems &lt;info@aalpha.net&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="234" >
+                                Appinventiv &lt;info@appinventiv.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="235" >
+                                Cheesecake Labs &lt;info@cheesecakelabs.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="236" >
+                                Cyntexa &lt;info@cyntexa.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="237" >
+                                Damco Group &lt;info@damcogroup.com&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="238" >
+                                Full Scale &lt;info@fullscale.io&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="239" >
+                                SPD Technology &lt;info@spd.tech&gt; — Collaboration Outreach 10
+                            </option>
+                                                    <option value="240" >
+                                Wow Remote Teams &lt;info@wowremoteteams.com&gt; — Collaboration Outreach 10
+                            </option>
+                                            </select>
+                </div>
+                <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700 shrink-0">
+                    Preview
+                </button>
+            </form>
+                    </div>
+
+        
+        
+        <div class="bg-white rounded-xl shadow p-6">
+            <div class="mb-4 flex items-center gap-3">
+                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-700">Followup</span>
+                <span class="text-gray-400 text-xs">
+                    Previewing with sample data
+                </span>
+            </div>
+
+            <div class="mb-4">
+                <div class="text-xs font-semibold text-gray-500 uppercase mb-1">Subject</div>
+                <div class="bg-gray-50 border rounded px-4 py-2 text-sm font-medium">Quick question from Olivia</div>
+            </div>
+
+            <div>
+                <div class="text-xs font-semibold text-gray-500 uppercase mb-1">Body</div>
+                <div class="bg-gray-50 border rounded px-4 py-3 text-sm leading-relaxed"><p>Hello [Recipient Name],</p><p><br></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Just following up on my previous email.</span></p><p><br></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">I thought there could be a simple collaboration opportunity that may be relevant to your site.</span></p><p><br></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Would you be open to hearing the idea?</span></p><p><br></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">No worries if not, just wanted to check.</span></p><p><br></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);"><span class="ql-cursor">﻿</span>Best,</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Olivia Cooper</span></p><p><span style="background-color: transparent; color: rgb(0, 0, 0);">Rank Boost</span></p></div>
+            </div>
+        </div>
+
+        <div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 text-sm text-yellow-800">
+            <strong>Tip:</strong> Use <code class="bg-yellow-100 px-1 rounded">{{name}}</code>, <code class="bg-yellow-100 px-1 rounded">{{url}}</code>, and <code class="bg-yellow-100 px-1 rounded">{{email}}</code> in your template — they are replaced with each recipient's real data at send time.
+        </div>
+    </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<style>
+    .ql-editor { min-height: 280px; font-size: 14px; }
+    .ql-toolbar.ql-snow { border-radius: 8px 8px 0 0; border-color: #d1d5db; }
+    .ql-container.ql-snow { border-radius: 0 0 8px 8px; border-color: #d1d5db; }
+    .ql-editor p { margin-bottom: 0.5em; }
+    .sig-preview { border-top: 1px solid #e5e7eb; margin-top: 8px; padding-top: 8px; font-size: 13px; color: #374151; }
+</style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Edit Template</h1>
+                                    </div>
+            
+            <div class="max-w-3xl bg-white rounded-xl shadow p-6">
+        <form method="POST" action="https://outreach.justdigitalgurus.com/templates/3">
+            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="PUT">            <div class="space-y-5">
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Template Name</label>
+        <input type="text" name="name" value="Collaboration Outreach - Follow Up"
+               class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500"
+               placeholder="e.g. Guest Post Outreach" required>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Type</label>
+        <select name="type" class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500">
+            <option value="primary"  >Primary (first email)</option>
+            <option value="followup" selected>Follow-up</option>
+        </select>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Subject Line</label>
+        <input type="text" name="subject" value="Quick question from Olivia"
+               class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500"
+               placeholder="e.g. Guest post opportunity for {{name}}" required>
+    </div>
+
+    
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-0.5">Body</label>
+        <div class="text-xs text-gray-400 mb-1">
+            Available placeholders:
+            <code class="bg-gray-100 px-1 rounded">{{name}}</code>
+            <code class="bg-gray-100 px-1 rounded">{{url}}</code>
+            <code class="bg-gray-100 px-1 rounded">{{email}}</code>
+        </div>
+        <div id="bodyEditor" class="bg-white"></div>
+        <input type="hidden" name="body" id="bodyInput" value="&lt;p&gt;Hello {{name}},&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;Just following up on my previous email.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;I thought there could be a simple collaboration opportunity that may be relevant to your site.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;Would you be open to hearing the idea?&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;No worries if not, just wanted to check.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;&lt;span class=&quot;ql-cursor&quot;&gt;﻿&lt;/span&gt;Best,&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;Olivia Cooper&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;background-color: transparent; color: rgb(0, 0, 0);&quot;&gt;Rank Boost&lt;/span&gt;&lt;/p&gt;" required>
+    </div>
+
+    
+    <div x-data="sigPicker()" class="border rounded-xl p-4 bg-gray-50 space-y-3">
+        <div class="flex items-center justify-between">
+            <label class="text-sm font-medium text-gray-700">Signature</label>
+            <a href="https://outreach.justdigitalgurus.com/signatures/create" target="_blank"
+               class="text-xs text-indigo-600 hover:underline">+ Create new</a>
+        </div>
+
+                    <select name="signature_id" x-model="selected"
+                    @change="updatePreview()"
+                    class="w-full border rounded-lg px-3 py-2 text-sm focus:ring-indigo-500 focus:border-indigo-500 bg-white">
+                <option value="">— None —</option>
+                                    <option value="4"
+                            data-html="&lt;div style=&quot;margin-top:24px;padding-top:12px;border-top:1px solid #e5e7eb;&quot;&gt;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;UTF-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+&lt;title&gt;Email Signature&lt;/title&gt;
+&lt;/head&gt;
+&lt;body style=&quot;margin:0;padding:20px;background:#f5f7fb;font-family:Arial,Helvetica,sans-serif;&quot;&gt;
+
+&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; width=&quot;650&quot; style=&quot;max-width:650px;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,0.08);&quot;&gt;
+
+    &lt;tr&gt;
+        &lt;td style=&quot;padding:25px;&quot;&gt;
+
+            &lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; width=&quot;100%&quot;&gt;
+                &lt;tr&gt;
+
+                    &lt;!-- Profile Image --&gt;
+                    &lt;td width=&quot;110&quot; valign=&quot;top&quot; style=&quot;padding-right:20px;&quot;&gt;
+                        &lt;img src=&quot;https://outreach.justdigitalgurus.com/uploads/signatures/24b6be85-6618-4e87-9657-9de54609a267.png&quot;
+                             width=&quot;90&quot;
+                             height=&quot;90&quot;
+                             alt=&quot;Olivia Cooper&quot;
+                             style=&quot;display:block;border-radius:50%;border:4px solid #2563eb;&quot;&gt;
+                    &lt;/td&gt;
+
+                    &lt;!-- Content --&gt;
+                    &lt;td valign=&quot;top&quot;&gt;
+
+                        &lt;div style=&quot;font-size:28px;font-weight:700;color:#111827;line-height:1.2;&quot;&gt;
+                            Olivia Cooper
+                        &lt;/div&gt;
+
+                        &lt;div style=&quot;font-size:15px;color:#2563eb;font-weight:600;margin-top:5px;&quot;&gt;
+                            Digital Marketing Specialist
+                        &lt;/div&gt;
+
+                        &lt;div style=&quot;font-size:14px;color:#6b7280;margin-top:3px;&quot;&gt;
+                            Rank Boost Agency
+                        &lt;/div&gt;
+
+                        &lt;!-- Contact Details --&gt;
+                        &lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; style=&quot;margin-top:18px;&quot;&gt;
+                            &lt;tr&gt;
+                                &lt;td style=&quot;font-size:14px;color:#111827;padding-bottom:8px;&quot;&gt;
+                                    ✉ &lt;a href=&quot;mailto:olivia@rankboostagency.com&quot; style=&quot;color:#111827;text-decoration:none;&quot;&gt;olivia@rankboostagency.com&lt;/a&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+
+                            &lt;tr&gt;
+                                &lt;td style=&quot;font-size:14px;color:#111827;padding-bottom:8px;&quot;&gt;
+                                    🌐 &lt;a href=&quot;https://www.rankboostagency.com&quot; style=&quot;color:#111827;text-decoration:none;&quot;&gt;www.rankboostagency.com&lt;/a&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+
+                            &lt;tr&gt;
+                                &lt;td style=&quot;font-size:14px;color:#111827;&quot;&gt;
+                                    📍 United States
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+
+                        &lt;!-- CTA Button --&gt;
+                        &lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; style=&quot;margin-top:18px;&quot;&gt;
+                            &lt;tr&gt;
+                                &lt;td bgcolor=&quot;#2563eb&quot; style=&quot;border-radius:8px;&quot;&gt;
+                                    &lt;a href=&quot;https://www.rankboostagency.com&quot;
+                                       style=&quot;display:inline-block;padding:10px 22px;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;&quot;&gt;
+                                        Visit Website
+                                    &lt;/a&gt;
+                                &lt;/td&gt;
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+
+                        &lt;!-- Social Icons --&gt;
+                        &lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; style=&quot;margin-top:20px;&quot;&gt;
+                            &lt;tr&gt;
+
+                                &lt;td style=&quot;padding-right:12px;&quot;&gt;
+                                    &lt;a href=&quot;https://linkedin.com&quot; target=&quot;_blank&quot; style=&quot;text-decoration:none;&quot;&gt;
+                                        &lt;img src=&quot;https://cdn-icons-png.flaticon.com/512/174/174857.png&quot;
+                                             width=&quot;24&quot;
+                                             alt=&quot;LinkedIn&quot;
+                                             style=&quot;display:block;&quot;&gt;
+                                    &lt;/a&gt;
+                                &lt;/td&gt;
+
+                                &lt;td style=&quot;padding-right:12px;&quot;&gt;
+                                    &lt;a href=&quot;https://facebook.com&quot; target=&quot;_blank&quot; style=&quot;text-decoration:none;&quot;&gt;
+                                        &lt;img src=&quot;https://cdn-icons-png.flaticon.com/512/733/733547.png&quot;
+                                             width=&quot;24&quot;
+                                             alt=&quot;Facebook&quot;
+                                             style=&quot;display:block;&quot;&gt;
+                                    &lt;/a&gt;
+                                &lt;/td&gt;
+
+                                &lt;td style=&quot;padding-right:12px;&quot;&gt;
+                                    &lt;a href=&quot;https://instagram.com&quot; target=&quot;_blank&quot; style=&quot;text-decoration:none;&quot;&gt;
+                                        &lt;img src=&quot;https://cdn-icons-png.flaticon.com/512/2111/2111463.png&quot;
+                                             width=&quot;24&quot;
+                                             alt=&quot;Instagram&quot;
+                                             style=&quot;display:block;&quot;&gt;
+                                    &lt;/a&gt;
+                                &lt;/td&gt;
+
+                                &lt;td&gt;
+                                    &lt;a href=&quot;https://youtube.com&quot; target=&quot;_blank&quot; style=&quot;text-decoration:none;&quot;&gt;
+                                        &lt;img src=&quot;https://cdn-icons-png.flaticon.com/512/1384/1384060.png&quot;
+                                             width=&quot;24&quot;
+                                             alt=&quot;YouTube&quot;
+                                             style=&quot;display:block;&quot;&gt;
+                                    &lt;/a&gt;
+                                &lt;/td&gt;
+
+                            &lt;/tr&gt;
+                        &lt;/table&gt;
+
+                    &lt;/td&gt;
+                &lt;/tr&gt;
+            &lt;/table&gt;
+
+        &lt;/td&gt;
+    &lt;/tr&gt;
+
+    &lt;!-- Footer Branding Strip --&gt;
+    &lt;tr&gt;
+        &lt;td bgcolor=&quot;#2563eb&quot; style=&quot;padding:14px 25px;text-align:center;&quot;&gt;
+
+            &lt;span style=&quot;font-size:14px;color:#ffffff;font-weight:600;&quot;&gt;
+                🚀 Driving Rankings, Traffic &amp; Revenue Through Strategic Digital Marketing
+            &lt;/span&gt;
+
+        &lt;/td&gt;
+    &lt;/tr&gt;
+
+&lt;/table&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;&lt;/div&gt;"
+                            >
+                        Olivia Cooper
+                    </option>
+                                    <option value="3"
+                            data-html="&lt;div style=&quot;margin-top:24px;padding-top:12px;border-top:1px solid #e5e7eb;&quot;&gt;&lt;table cellpadding=&quot;0&quot; cellspacing=&quot;0&quot; border=&quot;0&quot; style=&quot;font-family:Arial,sans-serif;font-size:13px;color:#333;line-height:1.5;&quot;&gt;&lt;tr&gt;&lt;td style=&quot;padding-right:14px;vertical-align:top;width:86px;&quot;&gt;&lt;img src=&quot;https://outreach.justdigitalgurus.com/uploads/signatures/24b6be85-6618-4e87-9657-9de54609a267.png&quot; width=&quot;76&quot; height=&quot;76&quot; style=&quot;display:block;border-radius:38px;object-fit:cover;&quot; alt=&quot;&quot;&gt;&lt;/td&gt;&lt;td style=&quot;vertical-align:top;border-left:3px solid #000000;padding-left:13px;&quot;&gt;&lt;p style=&quot;margin:0 0 2px;font-size:15px;font-weight:700;color:#111;&quot;&gt;Olivia Cooper&lt;/p&gt;&lt;p style=&quot;margin:0 0 8px;font-size:11px;color:#777;&quot;&gt;Rank Boost Agency&lt;/p&gt;&lt;p style=&quot;margin:0 0 3px;font-size:12px;&quot;&gt;&amp;#9993;&amp;nbsp;&lt;a href=&quot;mailto:olivia@rankboostagency.com&quot; style=&quot;color:#000000;text-decoration:none;&quot;&gt;olivia@rankboostagency.com&lt;/a&gt;&lt;/p&gt;&lt;p style=&quot;margin:0 0 8px;font-size:12px;&quot;&gt;&amp;#127758;&amp;nbsp;&lt;a href=&quot;https://rankboostagency.com&quot; style=&quot;color:#000000;text-decoration:none;&quot;&gt;rankboostagency.com&lt;/a&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;"
+                            >
+                        Olivia Cooper (default)
+                    </option>
+                            </select>
+
+            
+            <div x-show="preview" x-cloak>
+                <div class="text-xs font-medium text-gray-400 uppercase tracking-wide mb-1">Preview</div>
+                <div class="bg-white border rounded-lg px-4 py-3 text-sm sig-preview" x-html="preview"></div>
+            </div>
+            </div>
+</div>
+
+            <div class="flex gap-3 mt-6">
+                <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">Update Template</button>
+                <a href="https://outreach.justdigitalgurus.com/templates/3/preview" class="px-5 py-2 rounded-lg border text-gray-600 hover:bg-gray-50">Preview</a>
+                <a href="https://outreach.justdigitalgurus.com/templates" class="px-5 py-2 rounded-lg border text-gray-600 hover:bg-gray-50">Cancel</a>
+            </div>
+        </form>
+    </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+<script>
+var bodyQuill = (function () {
+    var quill = new Quill('#bodyEditor', {
+        theme: 'snow',
+        modules: {
+            toolbar: [
+                ['bold', 'italic', 'underline', 'strike'],
+                [{ color: [] }, { background: [] }],
+                [{ list: 'ordered' }, { list: 'bullet' }],
+                ['link', 'blockquote'],
+                ['clean']
+            ]
+        }
+    });
+
+    var existing = document.getElementById('bodyInput').value;
+    if (existing) {
+        quill.clipboard.dangerouslyPasteHTML(existing);
+    }
+
+    document.getElementById('bodyEditor').closest('form').addEventListener('submit', function () {
+        document.getElementById('bodyInput').value = quill.root.innerHTML;
+    });
+
+    return quill;
+})();
+
+function sigPicker() {
+    return {
+        selected: '',
+        preview: '',
+        init() { this.updatePreview(); },
+        updatePreview() {
+            var sel = document.querySelector('select[name="signature_id"]');
+            if (!sel) return;
+            var opt = sel.options[sel.selectedIndex];
+            this.preview = (opt && opt.dataset.html) ? opt.dataset.html : '';
+        }
+    };
+}
+</script>
+</body>
+</html>
+

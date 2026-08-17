@@ -1,0 +1,1044 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Recipients — Collaboration Outreach 22</h1>
+                                            <div class="flex gap-2">
+            <a href="https://outreach.justdigitalgurus.com/campaigns/41/recipients/create"
+               class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
+                + Add Recipient
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns/41" class="border px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+                Back to Campaign
+            </a>
+        </div>
+                                    </div>
+            
+            <div class="bg-white rounded-xl shadow p-5 mb-6 space-y-3" x-data="{ csvOpen: false, listOpen: false }">
+
+        
+        <div>
+            <button @click="csvOpen = !csvOpen; listOpen = false"
+                    class="text-sm text-indigo-600 hover:underline font-medium">
+                Upload CSV (bulk import)
+            </button>
+            <div x-show="csvOpen" x-cloak class="mt-4 border-t pt-4">
+                <p class="text-xs text-gray-500 mb-3">
+                    CSV must have headers: <code class="bg-gray-100 px-1 rounded">name</code>,
+                    <code class="bg-gray-100 px-1 rounded">email</code>,
+                    <code class="bg-gray-100 px-1 rounded">url</code>
+                </p>
+                <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/upload" enctype="multipart/form-data" class="flex items-center gap-3">
+                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                    <input type="file" name="csv_file" accept=".csv,.txt"
+                           class="border rounded px-3 py-1.5 text-sm">
+                    <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
+                        Import
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        
+                <div class="border-t pt-3">
+            <button @click="listOpen = !listOpen; csvOpen = false"
+                    class="text-sm text-indigo-600 hover:underline font-medium">
+                Import from Saved List
+            </button>
+            <div x-show="listOpen" x-cloak class="mt-4">
+                <p class="text-xs text-gray-500 mb-3">
+                    Pick one of your saved Recipient Lists — duplicates and unsubscribed contacts are skipped automatically.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/42/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List B3
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    23 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/41/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List B2
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    24 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/40/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List B1
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    25 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/39/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 27
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/38/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 26
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    23 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/37/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 25
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    22 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/36/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 23
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    19 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/35/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 22
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/34/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 21
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/33/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 20
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    11 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/32/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 19
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    17 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/31/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 18
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    23 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/30/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 17
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    22 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/29/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 16
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/27/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 15
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/26/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    Raj 4
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/25/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    Raj 3
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/24/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    Raj 2
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/23/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    Raj 1
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/22/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 14
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/21/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 13
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/20/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 12
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/19/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 11
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/18/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 10
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/17/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 9
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/15/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 8
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/14/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    list 7
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/13/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    Listicle - List
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    11 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/11/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 6
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/10/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 5
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/9/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 4
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/8/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 3
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/7/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 2
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/6/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    List 1
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    20 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                        <form method="POST"
+                          action="https://outreach.justdigitalgurus.com/recipient-lists/5/import-to-campaign">
+                        <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                        <input type="hidden" name="campaign_id" value="41">
+                        <button type="submit"
+                                class="w-full text-left flex items-center justify-between border rounded-lg px-4 py-3 hover:bg-indigo-50 hover:border-indigo-300 transition group">
+                            <div>
+                                <div class="text-sm font-medium text-gray-800 group-hover:text-indigo-700">
+                                    Test List
+                                </div>
+                                <div class="text-xs text-gray-400 mt-0.5">
+                                    3 contacts
+                                </div>
+                            </div>
+                            <span class="text-indigo-500 text-xs font-semibold shrink-0 ml-3">Import →</span>
+                        </button>
+                    </form>
+                                    </div>
+                <p class="mt-3 text-xs text-gray-400">
+                    Need to edit a list first?
+                    <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="text-indigo-600 hover:underline">Manage Recipient Lists</a>
+                </p>
+            </div>
+        </div>
+        
+    </div>
+
+    
+        
+    <div class="bg-white rounded-xl shadow overflow-hidden">
+        <div class="px-6 py-3 border-b text-sm text-gray-500">
+            20 recipient(s)
+        </div>
+        <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                <tr>
+                    <th class="px-6 py-3 text-left">Name</th>
+                    <th class="px-6 py-3 text-left">Email</th>
+                    <th class="px-6 py-3 text-left">URL</th>
+                                        <th class="px-6 py-3 text-left">Thread</th>
+                    <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Legal Desire</td>
+                    <td class="px-6 py-3 text-gray-600">anuj@legaldesire.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://legaldesire.com/ways-to-improve-your-law-firms-seo/" target="_blank" class="hover:underline text-indigo-500">https://legaldesire.com/ways-to-improve-your-law-firms-seo/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/458"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">WebCures Digital</td>
+                    <td class="px-6 py-3 text-gray-600">chetan@webcuresdigital.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://webcuresdigital.com/how-to-optimize-your-law-firms-seo-best-practices" target="_blank" class="hover:underline text-indigo-500">https://webcuresdigital.com/how-to-optimize-your-law-firms-seo-best-practices</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/459"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">On The Map Marketing</td>
+                    <td class="px-6 py-3 text-gray-600">chris@onthemapmarketing.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.onthemap.com/seo-for-attorneys/" target="_blank" class="hover:underline text-indigo-500">https://www.onthemap.com/seo-for-attorneys/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/460"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Ample WebSol</td>
+                    <td class="px-6 py-3 text-gray-600">contact@amplewebsol.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://amplewebsol.com/how-to-implement-seo-for-lawyers/" target="_blank" class="hover:underline text-indigo-500">https://amplewebsol.com/how-to-implement-seo-for-lawyers/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/461"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">eProphet Media</td>
+                    <td class="px-6 py-3 text-gray-600">contact@eprophetmedia.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://eprophetmedia.com/2026-law-firm-marketing-guide/law-firm-seo-basics-explained-in-plain-language/" target="_blank" class="hover:underline text-indigo-500">https://eprophetmedia.com/2026-law-firm-marketing-guide/law-firm-seo-basics-explained-in-plain-language/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/462"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Inherent</td>
+                    <td class="px-6 py-3 text-gray-600">contact@inherent.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.inherent.com/law-firm-seo-guide/" target="_blank" class="hover:underline text-indigo-500">https://www.inherent.com/law-firm-seo-guide/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/463"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Constellation Marketing</td>
+                    <td class="px-6 py-3 text-gray-600">hello@goconstellation.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://goconstellation.com/blog/law-firm-seo/" target="_blank" class="hover:underline text-indigo-500">https://goconstellation.com/blog/law-firm-seo/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/464"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Digital Guider</td>
+                    <td class="px-6 py-3 text-gray-600">info@digitalguider.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://digitalguider.com/blog/local-seo-for-small-law-firms/" target="_blank" class="hover:underline text-indigo-500">https://digitalguider.com/blog/local-seo-for-small-law-firms/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/465"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">eGnoto</td>
+                    <td class="px-6 py-3 text-gray-600">info@egnoto.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.egnoto.com/blog/top-10-successful-seo-strategies-for-law-firms-lawyers-attorneys/" target="_blank" class="hover:underline text-indigo-500">https://www.egnoto.com/blog/top-10-successful-seo-strategies-for-law-firms-lawyers-attorneys/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/466"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Lawyers Marketer</td>
+                    <td class="px-6 py-3 text-gray-600">info@lawyersmarketer.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://lawyersmarketer.com/seo-for-law-firms/" target="_blank" class="hover:underline text-indigo-500">https://lawyersmarketer.com/seo-for-law-firms/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/467"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">National Law Review</td>
+                    <td class="px-6 py-3 text-gray-600">info@natlawreview.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://natlawreview.com/article/law-firm-seo-top-search-engine-optimization-strategies-lawyers" target="_blank" class="hover:underline text-indigo-500">https://natlawreview.com/article/law-firm-seo-top-search-engine-optimization-strategies-lawyers</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/468"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">LYFE Marketing</td>
+                    <td class="px-6 py-3 text-gray-600">keran@lyfemarketing.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.lyfemarketing.com/blog/law-firm-seo/" target="_blank" class="hover:underline text-indigo-500">https://www.lyfemarketing.com/blog/law-firm-seo/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/469"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Written in Waves Studio</td>
+                    <td class="px-6 py-3 text-gray-600">morgan@writteninwavesstudio.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://writteninwavesstudio.com/6-essential-steps-for-elevating-your-law-firm-through-seo-blogging/" target="_blank" class="hover:underline text-indigo-500">https://writteninwavesstudio.com/6-essential-steps-for-elevating-your-law-firm-through-seo-blogging/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/470"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">LawFuel</td>
+                    <td class="px-6 py-3 text-gray-600">news@lawfuel.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.lawfuel.com/seo-for-lawyers-4-tips-for-success/" target="_blank" class="hover:underline text-indigo-500">https://www.lawfuel.com/seo-for-lawyers-4-tips-for-success/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/471"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Coalition Technologies</td>
+                    <td class="px-6 py-3 text-gray-600">sales@coalitiontechnologies.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://coalitiontechnologies.com/seo-for-lawyers" target="_blank" class="hover:underline text-indigo-500">https://coalitiontechnologies.com/seo-for-lawyers</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/472"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Lexicon Services</td>
+                    <td class="px-6 py-3 text-gray-600">sales@lexiconservices.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://lexiconservices.com/resources/4-seo-tips-for-law-firm-websites/" target="_blank" class="hover:underline text-indigo-500">https://lexiconservices.com/resources/4-seo-tips-for-law-firm-websites/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/473"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">RankWatch</td>
+                    <td class="px-6 py-3 text-gray-600">support@rankwatch.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.rankwatch.com/blog/law-firm-seo/" target="_blank" class="hover:underline text-indigo-500">https://www.rankwatch.com/blog/law-firm-seo/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/474"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Surfer SEO</td>
+                    <td class="px-6 py-3 text-gray-600">support@surferseo.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://surferseo.com/blog/seo-for-lawyers/" target="_blank" class="hover:underline text-indigo-500">https://surferseo.com/blog/seo-for-lawyers/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/475"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">TopDog Legal Marketing</td>
+                    <td class="px-6 py-3 text-gray-600">tdog@tdoglegal.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://topdoglegalmarketing.com/law-firm-seo-in-five-easy-steps/" target="_blank" class="hover:underline text-indigo-500">https://topdoglegalmarketing.com/law-firm-seo-in-five-easy-steps/</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/476"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3 font-medium">Scalenut</td>
+                    <td class="px-6 py-3 text-gray-600">wecare@scalenut.com</td>
+                    <td class="px-6 py-3 text-gray-400 truncate max-w-xs">
+                        <a href="https://www.scalenut.com/blogs/seo-tips-for-law-firms" target="_blank" class="hover:underline text-indigo-500">https://www.scalenut.com/blogs/seo-tips-for-law-firms</a>
+                    </td>
+                                        <td class="px-6 py-3">
+                                                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                        </td>
+                    <td class="px-6 py-3">
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/41/recipients/477"
+                              onsubmit="return confirm('Remove this recipient?')">
+                            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                            <button type="submit" class="text-red-500 hover:underline text-xs">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                            </tbody>
+        </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

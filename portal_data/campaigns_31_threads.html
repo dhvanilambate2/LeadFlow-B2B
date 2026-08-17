@@ -1,0 +1,670 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Thread Tracking — Collaboration Outreach 13</h1>
+                                            <a href="https://outreach.justdigitalgurus.com/campaigns/31" class="border px-4 py-2 rounded-lg text-sm text-gray-600 hover:bg-gray-50">
+            Back to Campaign
+        </a>
+                                    </div>
+            
+            <div class="bg-white rounded-xl shadow overflow-hidden">
+        <table class="w-full text-sm">
+            <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                <tr>
+                    <th class="px-6 py-3 text-left">Recipient</th>
+                    <th class="px-6 py-3 text-left">Subject</th>
+                    <th class="px-6 py-3 text-left">Sent</th>
+                    <th class="px-6 py-3 text-left">Stage</th>
+                    <th class="px-6 py-3 text-left">Follow-ups</th>
+                    <th class="px-6 py-3 text-left">Status</th>
+                    <th class="px-6 py-3 text-left">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y">
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">RecurPost Blog</div>
+                        <div class="text-gray-400 text-xs">support@recurpost.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/297/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">MeetEdgar Blog</div>
+                        <div class="text-gray-400 text-xs">support@meetedgar.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/296/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Bluehost Blog</div>
+                        <div class="text-gray-400 text-xs">support@bluehost.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/295/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Paycom Blog</div>
+                        <div class="text-gray-400 text-xs">pr@paycom.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/293/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Arc Employer Blog</div>
+                        <div class="text-gray-400 text-xs">support@arc.dev</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/294/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Alpha Apex Group Blog</div>
+                        <div class="text-gray-400 text-xs">placements@alphaapexgroup.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/292/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Vested HR Blog</div>
+                        <div class="text-gray-400 text-xs">info@vestedhr.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/291/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Tech Nation</div>
+                        <div class="text-gray-400 text-xs">info@technation.io</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/290/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Remote People Blog</div>
+                        <div class="text-gray-400 text-xs">info@remotepeople.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/289/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">DesignRush</div>
+                        <div class="text-gray-400 text-xs">info@designrush.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/287/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Remire Blog</div>
+                        <div class="text-gray-400 text-xs">info@remire.co</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/288/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Ace Technologies</div>
+                        <div class="text-gray-400 text-xs">info@acetechnologies.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/286/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Publer Blog</div>
+                        <div class="text-gray-400 text-xs">hello@publer.io</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/285/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Get a Copywriter</div>
+                        <div class="text-gray-400 text-xs">hello@getacopywriter.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/284/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">First Round Review</div>
+                        <div class="text-gray-400 text-xs">hello@firstround.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/283/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">CareerFoundry Blog</div>
+                        <div class="text-gray-400 text-xs">hello@careerfoundry.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/281/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Dover Blog</div>
+                        <div class="text-gray-400 text-xs">hello@dover.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/282/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">TechnologyAdvice Blog</div>
+                        <div class="text-gray-400 text-xs">editorial@technologyadvice.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/280/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">Mettl (Mercer) Blog</div>
+                        <div class="text-gray-400 text-xs">contact@mettl.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/279/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-3">
+                        <div class="font-medium">HiroJet Blog</div>
+                        <div class="text-gray-400 text-xs">abhishek@hirojet.com</div>
+                    </td>
+                    <td class="px-6 py-3 text-gray-500 truncate max-w-xs" title="Quick question from Olivia">
+                        Quick question from Olivia
+                    </td>
+                    <td class="px-6 py-3 text-gray-400 whitespace-nowrap">
+                        Jul 3, 2026
+                    </td>
+                    <td class="px-6 py-3 text-gray-500">
+                         Primary
+                                            </td>
+                    <td class="px-6 py-3">
+                                                <span class="text-xs text-gray-500">
+                            0 sent &middot; 1 pending &middot; 0 cancelled
+                        </span>
+                    </td>
+                    <td class="px-6 py-3">
+                                                <span class="px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-700">Active</span>
+                                                                    </td>
+                    <td class="px-6 py-3">
+                                                                                    <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/31/threads/278/stop">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                                    <button type="submit" class="text-xs text-red-500 hover:underline">Stop Follow-ups</button>
+                                </form>
+                                                                        </td>
+                </tr>
+                            </tbody>
+        </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

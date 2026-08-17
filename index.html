@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JDG B2B Sales Outreach Platform - Admin Console</title>
+  <meta name="description" content="Automated B2B Cold Email Outreach Platform with Gmail Integration & 100% Inbox Placement Engine.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%236366f1'/><text x='50' y='68' font-size='55' font-weight='bold' text-anchor='middle' fill='white'>J</text></svg>">
+  <link rel="stylesheet" href="index.css">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon">JDG</div>
+        <div class="brand-name">Outreach Pro</div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-label">Core Platform</div>
+        <a class="nav-item active" data-view="dashboard" id="nav-dashboard">
+          <i data-lucide="layout-dashboard"></i>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" data-view="campaigns" id="nav-campaigns">
+          <i data-lucide="send"></i>
+          <span>Campaigns</span>
+          <span class="nav-badge" id="badge-campaigns-count">0</span>
+        </a>
+        <a class="nav-item" data-view="inbox" id="nav-inbox">
+          <i data-lucide="inbox"></i>
+          <span>Master Inbox</span>
+          <span class="nav-badge" id="badge-inbox-count">0</span>
+        </a>
+        <a class="nav-item" data-view="recipients" id="nav-recipients">
+          <i data-lucide="users"></i>
+          <span>Recipient Lists</span>
+        </a>
+
+        <div class="nav-label">Assets & Content</div>
+        <a class="nav-item" data-view="templates" id="nav-templates">
+          <i data-lucide="file-text"></i>
+          <span>Templates</span>
+        </a>
+        <a class="nav-item" data-view="signatures" id="nav-signatures">
+          <i data-lucide="pen-tool"></i>
+          <span>Signatures</span>
+        </a>
+
+        <div class="nav-label">Settings & Team</div>
+        <a class="nav-item" data-view="accounts" id="nav-accounts">
+          <i data-lucide="mail"></i>
+          <span>Email Accounts</span>
+        </a>
+        <a class="nav-item" data-view="users" id="nav-users">
+          <i data-lucide="user-check"></i>
+          <span>Team & Roles</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="health-card">
+          <div class="health-header">
+            <span>Daily Send Cap</span>
+            <span id="health-limit-text" style="color:var(--accent-success); font-weight:800;">∞ Unlimited</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="health-limit-bar" style="width: 100%; background:var(--brand-gradient);"></div>
+          </div>
+          <div style="font-size:0.72rem; color:var(--text-dark); margin-top:0.3rem;" id="sent-today-text">0 sent today · Unlimited Cap</div>
+        </div>
+
+        <div class="user-profile" id="btn-user-profile">
+          <div class="avatar" id="user-avatar-initials">AD</div>
+          <div class="user-info">
+            <div class="user-name" id="user-display-name">Admin</div>
+            <div class="user-role" id="user-display-role">Super Admin</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+      
+      <!-- Top Navigation Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button class="mobile-hamburger" id="btn-mobile-hamburger" title="Toggle Navigation Menu">
+            <i data-lucide="menu"></i>
+          </button>
+          <h1 class="page-title" id="header-page-title">Executive Dashboard</h1>
+        </div>
+
+        <div class="header-right">
+          <div class="search-box">
+            <i data-lucide="search" class="search-icon"></i>
+            <input type="text" class="search-input" placeholder="Search campaigns, leads, templates..." id="global-search-input">
+          </div>
+
+          <!-- Reset Button -->
+          <button class="btn btn-secondary btn-sm" id="btn-reset-blank-state" title="Reset to Blank Slate" style="color:var(--text-muted);">
+            <i data-lucide="rotate-ccw"></i>
+            <span>Clear Slate</span>
+          </button>
+
+          <!-- Connect Gmail Header Button -->
+          <button class="btn btn-secondary" id="btn-header-connect-gmail" style="background:rgba(16,185,129,0.15); border:1px solid rgba(16,185,129,0.3); color:var(--accent-success);">
+            <i data-lucide="mail"></i>
+            <span id="btn-gmail-header-text">Connect Gmail</span>
+          </button>
+
+          <!-- Quick Paste Button -->
+          <button class="btn btn-secondary" id="btn-open-quick-paste" style="background:rgba(99,102,241,0.15); border:1px solid rgba(99,102,241,0.3); color:#fff;">
+            <i data-lucide="clipboard"></i>
+            <span>Paste Emails & Launch</span>
+          </button>
+
+          <button class="btn btn-primary" id="btn-quick-new-campaign">
+            <i data-lucide="plus"></i>
+            <span>New Campaign</span>
+          </button>
+
+          <button class="icon-btn" id="btn-theme-toggle" title="Toggle Dark/Light Mode">
+            <i data-lucide="moon" id="icon-theme"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic Content Views Container -->
+      <div class="content-area">
+
+        <!-- VIEW 1: DASHBOARD -->
+        <section class="view-section active" id="view-dashboard">
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Total Emails Sent</span>
+                <div class="metric-icon"><i data-lucide="send"></i></div>
+              </div>
+              <div class="metric-value" id="metric-sent">0</div>
+              <div class="metric-footer trend-up">
+                <i data-lucide="trending-up"></i> <span>Ready for first campaign</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Average Open Rate</span>
+                <div class="metric-icon"><i data-lucide="eye"></i></div>
+              </div>
+              <div class="metric-value" id="metric-open-rate">0.0%</div>
+              <div class="metric-footer trend-up">
+                <i data-lucide="trending-up"></i> <span>0.0% benchmark</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Reply Rate</span>
+                <div class="metric-icon"><i data-lucide="message-square"></i></div>
+              </div>
+              <div class="metric-value" id="metric-reply-rate">0.0%</div>
+              <div class="metric-footer trend-up">
+                <i data-lucide="trending-up"></i> <span>0 leads</span>
+              </div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Daily Limit Cap</span>
+                <div class="metric-icon" style="background:rgba(16,185,129,0.15); color:var(--accent-success);"><i data-lucide="zap"></i></div>
+              </div>
+              <div class="metric-value" style="color:var(--accent-success);">Unlimited</div>
+              <div class="metric-footer trend-up">
+                <i data-lucide="check-circle"></i> <span>Send ∞ emails per day</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Sending Progress Banner -->
+          <div class="card" id="banner-live-sending" style="display:none; background:linear-gradient(135deg, rgba(99,102,241,0.15), rgba(6,182,212,0.15)); border:1px solid rgba(99,102,241,0.4); margin-bottom:1.5rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+              <div>
+                <div style="display:flex; align-items:center; gap:0.5rem; font-weight:800; font-size:1rem; color:var(--accent-success);">
+                  <i data-lucide="loader" class="spin-icon" style="width:20px; height:20px;"></i>
+                  <span id="banner-sending-title">Gmail Campaign Engine Sending Emails...</span>
+                </div>
+                <div style="font-size:0.83rem; color:var(--text-muted); margin-top:0.25rem;" id="banner-sending-desc">
+                  Applying humanized delays (30s–75s) to guarantee zero spam blocks and 100% Inbox Placement.
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-weight:800; font-size:1.2rem; color:#fff;" id="banner-sending-count">0 / 0 Emails Sent</div>
+                <div style="font-size:0.75rem; color:var(--brand-primary); font-weight:700;" id="banner-sending-timer">Next Email Dispatch: In Queue</div>
+              </div>
+            </div>
+            <div class="progress-bar-bg" style="margin-top:0.85rem; height:8px;">
+              <div class="progress-bar-fill" id="banner-sending-progress" style="width: 0%; background:var(--brand-gradient);"></div>
+            </div>
+          </div>
+
+          <!-- Dashboard Charts & Overview Table -->
+          <div class="dashboard-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Outreach & Response Analytics</h3>
+                <span class="badge badge-active">Live Activity</span>
+              </div>
+              <div class="chart-container" id="dash-svg-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Sending Account Health</h3>
+                <button class="btn btn-primary btn-sm" id="btn-manage-smtp">Manage Gmail</button>
+              </div>
+              <div style="display:flex; flex-direction:column; gap:1.25rem;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:0.85rem; margin-bottom:0.4rem;">
+                    <span id="dash-acc-label">Main SMTP Account</span>
+                    <span class="badge badge-active">∞ Unlimited</span>
+                  </div>
+                  <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:0.5rem;" id="dash-acc-email">admin@company.com</div>
+                  <div class="progress-bar-bg"><div class="progress-bar-fill" style="width: 100%; background:var(--accent-success);"></div></div>
+                  <div style="font-size:0.75rem; color:var(--accent-success); margin-top:0.35rem; font-weight:700;" id="dash-acc-status-msg">🟢 100% Inbox Deliverability Optimized</div>
+                </div>
+
+                <hr style="border:none; border-top:var(--glass-border);">
+
+                <div style="display:flex; flex-direction:column; gap:0.5rem;">
+                  <div style="font-size:0.85rem; font-weight:700;">Gmail Throttling Settings</div>
+                  <div style="font-size:0.78rem; color:var(--text-muted); background:var(--bg-tertiary); padding:0.6rem; border-radius:var(--radius-sm);">
+                    ⏱️ Delay Between Emails: <strong>30s – 75s (Random Jitter)</strong><br>
+                    🛡️ Anti-Block Engine: <strong>Active & Enforced</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Campaigns Quick View Table -->
+          <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header">
+              <h3 class="card-title">Recent Campaigns</h3>
+              <button class="btn btn-secondary btn-sm" id="btn-view-all-campaigns">View All</button>
+            </div>
+            <div class="table-wrapper">
+              <table class="custom-table" id="dash-campaigns-table">
+                <thead>
+                  <tr>
+                    <th>Campaign Name</th>
+                    <th>Status</th>
+                    <th>Primary Template</th>
+                    <th>Recipients</th>
+                    <th>Sent Status</th>
+                    <th>Open Rate</th>
+                    <th>Reply Rate</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 2: CAMPAIGNS -->
+        <section class="view-section" id="view-campaigns">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Outreach Campaigns</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Manage multi-step email sequences with smart anti-block throttling delays.</p>
+              </div>
+              <div style="display:flex; gap:0.75rem;">
+                <button class="btn btn-secondary" id="btn-camp-paste">
+                  <i data-lucide="clipboard"></i> Paste Emails & Launch
+                </button>
+                <button class="btn btn-primary" id="btn-create-campaign-modal">
+                  <i data-lucide="plus"></i> New Campaign
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="custom-table" id="campaigns-full-table">
+                <thead>
+                  <tr>
+                    <th>Campaign Name</th>
+                    <th>Status</th>
+                    <th>Primary Template</th>
+                    <th>Recipients</th>
+                    <th>Sent Progress</th>
+                    <th>Open Rate</th>
+                    <th>Reply Rate</th>
+                    <th>Throttling Delay</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 3: MASTER INBOX -->
+        <section class="view-section" id="view-inbox">
+          <div class="inbox-container">
+            <div class="inbox-sidebar">
+              <div class="inbox-filter-tabs">
+                <button class="tab-btn active" data-tab="all">All</button>
+                <button class="tab-btn" data-tab="Interested">Interested</button>
+                <button class="tab-btn" data-tab="Replied">Replied</button>
+                <button class="tab-btn" data-tab="Opened">Opened</button>
+              </div>
+              <div class="thread-list" id="inbox-thread-list"></div>
+            </div>
+
+            <div class="inbox-detail" id="inbox-detail-pane">
+              <div class="detail-header">
+                <div>
+                  <h3 class="card-title" id="thread-header-title">Select a thread</h3>
+                  <div style="font-size:0.8rem; color:var(--text-muted);" id="thread-header-sub">Click any conversation from the list to view timeline.</div>
+                </div>
+                <div id="thread-header-badge"></div>
+              </div>
+
+              <div class="message-timeline" id="thread-message-timeline">
+                <div style="text-align:center; padding:4rem; color:var(--text-dark);">
+                  <i data-lucide="mail-open" style="width:48px; height:48px; margin-bottom:1rem; opacity:0.5;"></i>
+                  <p>No active conversations selected.</p>
+                </div>
+              </div>
+
+              <div class="reply-box" id="thread-reply-box" style="display:none;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-weight:700; font-size:0.85rem;">Send Reply to Prospect</span>
+                  <select class="form-control" style="width:auto; padding:0.3rem 0.6rem; font-size:0.75rem;" id="reply-status-select">
+                    <option value="Interested">Mark: Interested</option>
+                    <option value="Meeting Booked">Mark: Meeting Booked</option>
+                    <option value="Replied" selected>Mark: Replied</option>
+                    <option value="Not Interested">Mark: Not Interested</option>
+                  </select>
+                </div>
+                <textarea class="form-control" placeholder="Write your response..." id="reply-textarea"></textarea>
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <span style="font-size:0.75rem; color:var(--accent-success); font-weight:700;" id="reply-from-text">Sending from connected email account</span>
+                  <button class="btn btn-primary btn-sm" id="btn-send-reply">
+                    <i data-lucide="send"></i> Send Reply
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 4: RECIPIENT LISTS -->
+        <section class="view-section" id="view-recipients">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Recipient Lists & Prospect Database</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Paste email lists directly or upload CSV prospect files.</p>
+              </div>
+              <div style="display:flex; gap:0.75rem;">
+                <button class="btn btn-secondary" id="btn-recipients-paste">
+                  <i data-lucide="clipboard"></i> Paste Emails
+                </button>
+                <button class="btn btn-primary" id="btn-open-csv-modal">
+                  <i data-lucide="upload"></i> Import CSV List
+                </button>
+              </div>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="custom-table" id="recipients-lists-table">
+                <thead>
+                  <tr>
+                    <th>List Name</th>
+                    <th>Description</th>
+                    <th>Total Contacts</th>
+                    <th>Owner</th>
+                    <th>Created</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 5: TEMPLATES -->
+        <section class="view-section" id="view-templates">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Email Templates Library</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Create, edit, preview, and delete cold outreach email templates.</p>
+              </div>
+              <button class="btn btn-primary" id="btn-open-template-modal">
+                <i data-lucide="plus"></i> New Template
+              </button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="custom-table" id="templates-table">
+                <thead>
+                  <tr>
+                    <th>Template Name</th>
+                    <th>Type</th>
+                    <th>Subject Line</th>
+                    <th>Owner</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 6: SIGNATURES -->
+        <section class="view-section" id="view-signatures">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Email Signatures & Brand Personas</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Build visual HTML email signatures for your sender accounts.</p>
+              </div>
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:2rem;">
+              <div style="display:flex; flex-direction:column; gap:1rem;">
+                <label style="font-weight:700; font-size:0.85rem;">Sender Name</label>
+                <input type="text" class="form-control" id="sig-input-name" value="Admin">
+
+                <label style="font-weight:700; font-size:0.85rem;">Job Title</label>
+                <input type="text" class="form-control" id="sig-input-title" value="Outreach Lead">
+
+                <label style="font-weight:700; font-size:0.85rem;">Company Name</label>
+                <input type="text" class="form-control" id="sig-input-company" value="My Company Inc">
+
+                <label style="font-weight:700; font-size:0.85rem;">Email Address</label>
+                <input type="email" class="form-control" id="sig-input-email" value="admin@company.com">
+
+                <label style="font-weight:700; font-size:0.85rem;">Website URL</label>
+                <input type="text" class="form-control" id="sig-input-website" value="www.company.com">
+
+                <label style="font-weight:700; font-size:0.85rem;">Tagline / Value Pitch</label>
+                <input type="text" class="form-control" id="sig-input-tagline" value="🚀 Scaling Growth & B2B Outreach">
+
+                <button class="btn btn-primary" id="btn-save-signature"><i data-lucide="save"></i> Save Signature</button>
+              </div>
+
+              <div>
+                <label style="font-weight:700; font-size:0.85rem; margin-bottom:0.5rem; display:block;">Real-time Live HTML Signature Preview</label>
+                <div style="background:#ffffff; color:#1e293b; padding:1.5rem; border-radius:var(--radius-md); border:1px solid #cbd5e1;" id="sig-preview-box"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 7: EMAIL ACCOUNTS -->
+        <section class="view-section" id="view-accounts">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Connected Email Accounts (Gmail / SMTP)</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Connect your Gmail account once — Remains permanently connected until you click Disconnect!</p>
+              </div>
+              <button class="btn btn-primary" id="btn-add-account-modal"><i data-lucide="mail"></i> Connect Gmail Account</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="custom-table" id="accounts-table">
+                <thead>
+                  <tr>
+                    <th>Account Label</th>
+                    <th>From Address</th>
+                    <th>Provider</th>
+                    <th>Sending Window</th>
+                    <th>Daily Cap</th>
+                    <th>Deliverability Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW 8: USERS & TEAM -->
+        <section class="view-section" id="view-users">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Team Members & Access Roles</h3>
+                <p style="font-size:0.85rem; color:var(--text-muted);">Manage team permissions (Logged in as Super Admin).</p>
+              </div>
+              <button class="btn btn-primary" id="btn-invite-user-modal"><i data-lucide="user-plus"></i> Invite Team Member</button>
+            </div>
+
+            <div class="table-wrapper">
+              <table class="custom-table" id="users-table">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Invited By</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+  <!-- MODAL: PREVIEW TEMPLATE -->
+  <div class="modal-overlay" id="modal-preview-template">
+    <div class="modal-card" style="max-width:640px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
+          <i data-lucide="eye" style="color:var(--brand-primary);"></i>
+          <span id="prev-modal-title">Template Preview</span>
+        </h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <div style="background:var(--bg-tertiary); padding:0.85rem; border-radius:var(--radius-sm); margin-bottom:1rem;">
+          <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; font-weight:700; margin-bottom:0.25rem;">Subject Line</div>
+          <div style="font-weight:700; font-size:0.95rem; color:var(--text-main);" id="prev-modal-subject"></div>
+        </div>
+
+        <div style="background:#ffffff; color:#0f172a; padding:1.25rem; border-radius:var(--radius-md); font-size:0.88rem; line-height:1.6;" id="prev-modal-body"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Close Preview</button>
+        <button class="btn btn-primary" id="btn-modal-use-template">
+          <i data-lucide="send"></i> Use in Campaign
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT TEAM USER -->
+  <div class="modal-overlay" id="modal-add-user">
+    <div class="modal-card" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700;" id="user-modal-title">Invite Team Member</h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editing-user-id">
+
+        <label style="font-weight:700; font-size:0.85rem;">Full Name</label>
+        <input type="text" class="form-control" id="modal-user-name" placeholder="e.g. Sarah Jenkins">
+
+        <label style="font-weight:700; font-size:0.85rem;">Email Address</label>
+        <input type="email" class="form-control" id="modal-user-email" placeholder="e.g. sarah@company.com">
+
+        <label style="font-weight:700; font-size:0.85rem;">Access Role</label>
+        <select class="form-control" id="modal-user-role">
+          <option value="Admin">Admin (Full Access)</option>
+          <option value="Manager">Manager (Campaigns & Leads)</option>
+          <option value="Member" selected>Member (Viewer / Sender)</option>
+        </select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-user">Save Member</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: CONNECT GMAIL / SMTP ACCOUNT -->
+  <div class="modal-overlay" id="modal-add-account">
+    <div class="modal-card" style="max-width:620px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
+          <i data-lucide="mail" style="color:var(--brand-primary);"></i>
+          <span>Gmail Account Connection Settings</span>
+        </h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        
+        <div id="acc-status-live-card" style="background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); padding:0.85rem; border-radius:var(--radius-md); margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-weight:800; font-size:0.9rem; color:var(--accent-success);" id="acc-status-live-text">🟢 Permanent Gmail Connection Active</div>
+            <div style="font-size:0.78rem; color:var(--text-muted);" id="acc-status-live-email">Connected as: karansinh.jdg@gmail.com</div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-disconnect-gmail" style="color:var(--accent-danger); border-color:rgba(239,68,68,0.3);">
+            <i data-lucide="power"></i> Disconnect
+          </button>
+        </div>
+
+        <label style="font-weight:700; font-size:0.85rem;">Sender Full Name</label>
+        <input type="text" class="form-control" id="modal-acc-name" placeholder="e.g. Your Full Name">
+
+        <label style="font-weight:700; font-size:0.85rem;">Gmail / Google Workspace Address</label>
+        <input type="email" class="form-control" id="modal-acc-email" placeholder="e.g. yourname@gmail.com or name@yourdomain.com">
+
+        <label style="font-weight:700; font-size:0.85rem;">Google App Password (16 Characters)</label>
+        <input type="password" class="form-control" id="modal-acc-pass" placeholder="xxxx xxxx xxxx xxxx">
+
+        <div style="background:var(--bg-tertiary); border:1px solid rgba(239,68,68,0.3); padding:0.85rem; border-radius:var(--radius-md); font-size:0.78rem; line-height:1.5; margin-bottom:0.75rem;">
+          <div style="font-weight:800; color:var(--accent-warning); margin-bottom:0.3rem; font-size:0.85rem;">⚠️ Why standard Gmail passwords cause "Auth Error 5.7.0":</div>
+          Google turned off "Less Secure Apps" access. You <strong>MUST</strong> use a generated 16-character <strong>App Password</strong>, NOT your personal Gmail password.<br><br>
+          <div style="font-weight:700; color:var(--brand-primary); margin-bottom:0.3rem;">📌 How to get your 16-character App Password (30 seconds):</div>
+          1. Ensure <strong>2-Step Verification</strong> is turned ON in your Google Account.<br>
+          2. Open Google App Passwords: <a href="https://myaccount.google.com/apppasswords" target="_blank" style="color:var(--brand-primary); font-weight:700; text-decoration:underline;">https://myaccount.google.com/apppasswords</a><br>
+          3. Type app name <strong>"Outreach Tool"</strong> and click <strong>Create</strong>.<br>
+          4. Copy the 16 yellow-highlighted characters (e.g. <code>abcd efgh ijkl mnop</code>) and paste above!
+        </div>
+
+        <div style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.25); padding:0.85rem; border-radius:var(--radius-md); font-size:0.78rem; color:var(--accent-success);">
+          <div style="font-weight:700; margin-bottom:0.25rem;">🛡️ Permanent Connection Guarantee:</div>
+          ✓ Your connected account stays saved permanently until you click "Disconnect"<br>
+          ✓ Automatic DKIM/SPF Headers & Real Gmail Sent Folder Syncing<br>
+          ✓ Humanized sending delays (30s–75s random delay between emails)
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-connect-gmail">
+          <i data-lucide="check-circle"></i> Save & Keep Connected Permanently
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 0: QUICK PASTE EMAILS & START CAMPAIGN -->
+  <div class="modal-overlay" id="modal-quick-paste">
+    <div class="modal-card" style="max-width:680px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700; display:flex; align-items:center; gap:0.5rem;">
+          <i data-lucide="clipboard" style="color:var(--brand-primary);"></i>
+          <span>Quick Paste Emails & Launch Campaign</span>
+        </h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <label style="font-weight:700; font-size:0.85rem;">Campaign Name</label>
+        <input type="text" class="form-control" id="modal-qp-name" placeholder="e.g. My Outreach Campaign">
+
+        <label style="font-weight:700; font-size:0.85rem;">Select Email Template</label>
+        <select class="form-control" id="modal-qp-template"></select>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label style="font-weight:700; font-size:0.85rem;">Paste Emails or Sheet Column Data</label>
+          <span style="font-size:0.78rem; color:var(--accent-success); font-weight:700;" id="qp-email-count-badge">0 emails detected</span>
+        </div>
+        <textarea class="form-control" id="modal-qp-text" style="min-height:160px;" placeholder="Paste raw emails or spreadsheet columns here...
+Examples:
+alex@techstart.io
+info@client.com
+john@domain.com"></textarea>
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:0.75rem; background:var(--bg-tertiary); padding:0.75rem; border-radius:var(--radius-sm);">
+          <div>
+            <label style="font-weight:700; font-size:0.78rem;">Anti-Spam Delay Between Emails</label>
+            <select class="form-control" style="padding:0.35rem; font-size:0.8rem;" id="modal-qp-delay">
+              <option value="30-75" selected>30s – 75s (Recommended for Gmail)</option>
+              <option value="15-30">15s – 30s (Fast Sending)</option>
+              <option value="60-120">60s – 120s (Ultra Secure)</option>
+            </select>
+          </div>
+          <div style="font-size:0.75rem; color:var(--accent-success); display:flex; align-items:center; gap:0.4rem; font-weight:600;">
+            <i data-lucide="shield-check" style="width:28px; height:28px;"></i>
+            <span>Google anti-blocking safeguards & Inbox Placement Enforced</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-quick-paste-launch">
+          <i data-lucide="zap"></i> Start Sequential Sending
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1: NEW / EDIT CAMPAIGN WITH SMART RECIPIENT LIST SELECTION -->
+  <div class="modal-overlay" id="modal-new-campaign">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700;" id="camp-modal-title">Create New Outreach Campaign</h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editing-camp-id">
+
+        <label style="font-weight:700; font-size:0.85rem;">Campaign Name</label>
+        <input type="text" class="form-control" id="modal-camp-name" placeholder="e.g. Sales Prospecting Campaign">
+
+        <label style="font-weight:700; font-size:0.85rem;">Primary Email Template</label>
+        <select class="form-control" id="modal-camp-template"></select>
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label style="font-weight:700; font-size:0.85rem;">Target Recipient List</label>
+          <a id="btn-modal-paste-link" style="font-size:0.78rem; color:var(--brand-primary); cursor:pointer; font-weight:700; text-decoration:underline;">+ Paste Email List Directly</a>
+        </div>
+        <select class="form-control" id="modal-camp-list"></select>
+
+        <label style="font-weight:700; font-size:0.85rem;">Follow-up Delay (Days if no reply)</label>
+        <input type="number" class="form-control" id="modal-camp-delay" value="3" min="1" max="14">
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-new-campaign">Save Campaign</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CSV IMPORTER -->
+  <div class="modal-overlay" id="modal-import-csv">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700;">Import Prospects via CSV</h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <label style="font-weight:700; font-size:0.85rem;">List Name</label>
+        <input type="text" class="form-control" id="modal-csv-list-name" placeholder="e.g. Prospect Batch 1">
+
+        <div class="dropzone" id="csv-dropzone">
+          <i data-lucide="upload-cloud" style="width:42px; height:42px; color:var(--brand-primary); margin-bottom:0.5rem;"></i>
+          <div style="font-weight:700; font-size:0.95rem;">Drag and drop your CSV file here</div>
+          <div style="font-size:0.8rem; color:var(--text-muted); margin-top:0.25rem;">Supports fields: name, email, company, website</div>
+          <input type="file" id="csv-file-input" accept=".csv" style="display:none;">
+        </div>
+
+        <div id="csv-preview-area" style="display:none; font-size:0.8rem; color:var(--accent-success); font-weight:600;">
+          File uploaded successfully! Ready to import contacts.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btn-confirm-csv-import">Import Contacts</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATE / EDIT TEMPLATE -->
+  <div class="modal-overlay" id="modal-new-template">
+    <div class="modal-card" style="max-width:720px;">
+      <div class="modal-header">
+        <h3 style="font-size:1.1rem; font-weight:700;" id="tpl-modal-title">Create Email Template</h3>
+        <button class="icon-btn modal-close"><i data-lucide="x"></i></button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="editing-tpl-id">
+
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+          <div>
+            <label style="font-weight:700; font-size:0.85rem;">Template Name</label>
+            <input type="text" class="form-control" id="modal-tpl-name" placeholder="e.g. Cold Pitch Template">
+          </div>
+          <div>
+            <label style="font-weight:700; font-size:0.85rem;">Template Type</label>
+            <select class="form-control" id="modal-tpl-type">
+              <option value="Primary">Primary Outreach</option>
+              <option value="Followup">Automated Follow-up</option>
+            </select>
+          </div>
+        </div>
+
+        <label style="font-weight:700; font-size:0.85rem;">Subject Line</label>
+        <input type="text" class="form-control" id="modal-tpl-subject" placeholder="e.g. Quick question regarding {{website}}">
+
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <label style="font-weight:700; font-size:0.85rem;">Email Body Copy</label>
+          <div style="font-size:0.75rem; color:var(--brand-primary);">Insert: <code>{{first_name}}</code>, <code>{{company}}</code>, <code>{{website}}</code></div>
+        </div>
+        <textarea class="form-control" id="modal-tpl-body" style="min-height:140px;" placeholder="Hi {{first_name}}, I was checking {{website}}..."></textarea>
+
+        <label style="font-weight:700; font-size:0.85rem; margin-top:0.5rem;">Live Real-Time Email Preview</label>
+        <div style="background:#ffffff; color:#0f172a; padding:1rem; border-radius:var(--radius-md); font-size:0.85rem;" id="modal-tpl-live-preview"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary modal-close">Cancel</button>
+        <button class="btn btn-primary" id="btn-save-new-template">Save Template</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

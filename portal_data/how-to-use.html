@@ -1,0 +1,453 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300  bg-gray-700 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">How to Use</h1>
+                                    </div>
+            
+            <div class="max-w-4xl" x-data="{ tab: 'overview' }">
+
+        
+        <div class="flex flex-wrap gap-1 mb-6 bg-white rounded-xl shadow p-2">
+                                    <button @click="tab = 'overview'"
+                    :class="tab === 'overview' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                📋 Overview
+            </button>
+                        <button @click="tab = 'templates'"
+                    :class="tab === 'templates' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                📝 Templates
+            </button>
+                        <button @click="tab = 'signatures'"
+                    :class="tab === 'signatures' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                ✍️ Signatures
+            </button>
+                        <button @click="tab = 'campaigns'"
+                    :class="tab === 'campaigns' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                🚀 Campaigns
+            </button>
+                        <button @click="tab = 'inbox'"
+                    :class="tab === 'inbox' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                📬 Inbox
+            </button>
+                        <button @click="tab = 'recipient-lists'"
+                    :class="tab === 'recipient-lists' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                👥 Recipient Lists
+            </button>
+                        <button @click="tab = 'email-accounts'"
+                    :class="tab === 'email-accounts' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                📧 Email Accounts
+            </button>
+                        <button @click="tab = 'users'"
+                    :class="tab === 'users' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                👤 Users
+            </button>
+                        <button @click="tab = 'deploy'"
+                    :class="tab === 'deploy' ? 'bg-indigo-600 text-white' : 'text-gray-600 hover:bg-gray-100'"
+                    class="px-3 py-1.5 rounded-lg text-sm font-medium transition">
+                ⚙️ Deploy
+            </button>
+                    </div>
+
+        
+        <div class="bg-white rounded-xl shadow p-8 prose prose-sm max-w-none">
+
+            
+            <div x-show="tab === 'overview'">
+                <h2 class="text-xl font-bold text-gray-800 mb-1">Welcome to JDG Outreach Tool</h2>
+                <p class="text-gray-500 text-sm mb-6">A simple guide to help you send outreach emails, track replies, and manage your campaigns — no technical knowledge needed.</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose">
+                                        <button @click="tab = 'templates'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">📝</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Templates</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Write reusable email bodies with personalisation placeholders like {name} and {url}.</div>
+                    </button>
+                                        <button @click="tab = 'signatures'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">✍️</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Signatures</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Create a professional sign-off that gets automatically added to every email you send.</div>
+                    </button>
+                                        <button @click="tab = 'campaigns'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">🚀</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Campaigns</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Group a template + recipients + email account together and send at scale.</div>
+                    </button>
+                                        <button @click="tab = 'inbox'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">📬</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Inbox</div>
+                        <div class="text-xs text-gray-500 mt-0.5">See all sent emails and any replies that come back — across all campaigns in one place.</div>
+                    </button>
+                                        <button @click="tab = 'recipient-lists'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">👥</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Recipient Lists</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Upload or build lists of contacts (CSV or manual). Reuse them across campaigns.</div>
+                    </button>
+                                        <button @click="tab = 'email-accounts'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">📧</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Email Accounts</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Connect the Gmail or SMTP accounts you want to send from.</div>
+                    </button>
+                                        <button @click="tab = 'users'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">👤</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Users</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Invite teammates and control what they can see and do.</div>
+                    </button>
+                                        <button @click="tab = 'deploy'"
+                            class="text-left p-4 border rounded-xl hover:border-indigo-400 hover:bg-indigo-50 transition group">
+                        <div class="text-2xl mb-1">⚙️</div>
+                        <div class="font-semibold text-gray-800 group-hover:text-indigo-700">Deploy</div>
+                        <div class="text-xs text-gray-500 mt-0.5">Admin-only: push code updates to the live server with one click.</div>
+                    </button>
+                                    </div>
+
+                <div class="mt-8 bg-indigo-50 border border-indigo-200 rounded-xl p-5 not-prose">
+                    <div class="font-semibold text-indigo-800 mb-2">Typical workflow in 5 steps</div>
+                    <ol class="space-y-1.5 text-sm text-indigo-700">
+                        <li class="flex gap-2"><span class="font-bold">1.</span> Add an <strong>Email Account</strong> to send from</li>
+                        <li class="flex gap-2"><span class="font-bold">2.</span> Create a <strong>Signature</strong> with your name and contact info</li>
+                        <li class="flex gap-2"><span class="font-bold">3.</span> Write an email <strong>Template</strong> and attach your signature</li>
+                        <li class="flex gap-2"><span class="font-bold">4.</span> Build a <strong>Recipient List</strong> (upload CSV or add contacts manually)</li>
+                        <li class="flex gap-2"><span class="font-bold">5.</span> Create a <strong>Campaign</strong>, choose your template + list, and launch it</li>
+                    </ol>
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'templates'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">📝 Templates</h2>
+                <p class="text-gray-500 text-sm mb-6">Templates are the email body text you reuse across campaigns. You write it once and the tool fills in each recipient's name, website, and email automatically.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Creating a template</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>Click <strong>Templates</strong> in the left sidebar, then <strong>+ New Template</strong>.</li>
+                    <li>Give it a clear name (e.g. "Guest Post Outreach — Primary").</li>
+                    <li>Choose the <strong>Type</strong>: <em>Primary</em> = the first email you send. <em>Follow-up</em> = a chase email.</li>
+                    <li>Write your <strong>Subject Line</strong>. You can use <code>{{name}}</code> here too.</li>
+                    <li>Write your email <strong>Body</strong> using the editor. Use the toolbar for bold, italic, links, lists etc.</li>
+                    <li>Select a <strong>Signature</strong> from the dropdown below the editor — it gets added automatically when sending.</li>
+                    <li>Click <strong>Save Template</strong>.</li>
+                </ol>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Personalisation placeholders</h3>
+                <div class="not-prose bg-gray-50 border rounded-lg p-4 text-sm space-y-2">
+                    <div class="flex gap-4 items-start"><code class="bg-white border rounded px-2 py-0.5 text-indigo-600 shrink-0">{{name}}</code><span class="text-gray-600">Replaced with the recipient's name (e.g. "Sarah")</span></div>
+                    <div class="flex gap-4 items-start"><code class="bg-white border rounded px-2 py-0.5 text-indigo-600 shrink-0">{{url}}</code><span class="text-gray-600">Replaced with their website URL (e.g. "https://example.com")</span></div>
+                    <div class="flex gap-4 items-start"><code class="bg-white border rounded px-2 py-0.5 text-indigo-600 shrink-0">{{email}}</code><span class="text-gray-600">Replaced with their email address</span></div>
+                </div>
+
+                <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-800 not-prose">
+                    <strong>Tip:</strong> Use the <strong>Preview</strong> button on an existing template to see exactly how it will look for a real recipient before sending.
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'signatures'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">✍️ Signatures</h2>
+                <p class="text-gray-500 text-sm mb-6">A signature is a professional sign-off (your name, title, company, contact info) that is automatically added to the bottom of every email you send. You can build one visually or write the HTML yourself.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Creating a signature</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>Click <strong>Signatures</strong> in the sidebar, then <strong>+ New Signature</strong>.</li>
+                    <li>Give it a name (e.g. "Work Signature").</li>
+                    <li>Choose how you want to build it — <strong>Builder mode</strong> or <strong>HTML mode</strong> (see below).</li>
+                    <li>Tick <strong>Set as default</strong> if this should be pre-selected on new templates.</li>
+                    <li>Click <strong>Save Signature</strong>.</li>
+                </ol>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Builder mode (recommended)</h3>
+                <p class="text-sm text-gray-600 mb-3">Pick one of the <strong>5 pre-designed templates</strong> and fill in your details — the signature generates automatically as you type. A live preview updates on the right so you can see exactly how it will look in an email.</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 not-prose text-xs mb-4">
+                                        <div class="border rounded-lg px-3 py-2 text-gray-600">Modern — clean two-column layout</div>
+                                        <div class="border rounded-lg px-3 py-2 text-gray-600">Classic — traditional centred block</div>
+                                        <div class="border rounded-lg px-3 py-2 text-gray-600">Card — boxed card with border</div>
+                                        <div class="border rounded-lg px-3 py-2 text-gray-600">Bold — strong accent bar</div>
+                                        <div class="border rounded-lg px-3 py-2 text-gray-600">Minimal — simple one-liner</div>
+                                    </div>
+                <p class="text-sm text-gray-600">Fields you can fill in: full name, job title, company, phone, email, website, LinkedIn, Twitter, Instagram, accent colour, profile photo, and company logo. Only fill what you need — empty fields are hidden automatically.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">HTML mode</h3>
+                <p class="text-sm text-gray-600">For full control, switch to the <strong>HTML</strong> tab and paste or write your own signature HTML. A <strong>Visual</strong> sub-tab lets you edit with rich-text formatting; <strong>Raw HTML</strong> lets you paste code directly.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Attaching to a template</h3>
+                <p class="text-sm text-gray-600">When editing a template, scroll to the <strong>Signature</strong> section below the body editor and pick your signature from the dropdown — a live preview appears immediately.</p>
+
+                <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800 not-prose">
+                    <strong>Open tracking:</strong> If your signature includes a photo or logo, it also acts as an open-tracking indicator — when a recipient loads the email and the image loads, an "open" is recorded. A separate invisible tracking pixel is also added to every email automatically.
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'campaigns'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">🚀 Campaigns</h2>
+                <p class="text-gray-500 text-sm mb-6">A campaign ties together your email template, your recipients, and your sending account. Once launched, the tool sends emails automatically on a schedule.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Setting up a campaign</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>Click <strong>Campaigns → + New Campaign</strong>.</li>
+                    <li>Give the campaign a descriptive name.</li>
+                    <li>Choose the <strong>Primary Template</strong> (the first email).</li>
+                    <li>Optionally add up to 3 <strong>Follow-up Templates</strong> — these are sent automatically if the recipient hasn't replied after a set number of days.</li>
+                    <li>Choose the <strong>Email Account</strong> to send from.</li>
+                    <li>Click <strong>Save</strong>, then go to the campaign's <strong>Recipients</strong> page to add contacts (see options below).</li>
+                    <li>Click <strong>Launch Campaign</strong>. The tool will start sending emails on the schedule set in your email account settings.</li>
+                </ol>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Adding recipients</h3>
+                <p class="text-sm text-gray-600 mb-3">On the campaign's Recipients page you have three ways to add contacts:</p>
+                <div class="space-y-2 text-sm text-gray-600 not-prose">
+                    <div class="flex gap-2 p-3 border rounded-lg"><span class="text-lg shrink-0">➕</span><div><strong class="text-gray-800">Add one by one</strong> — click <strong>+ Add Recipient</strong> in the top-right and fill in the name, email, and website URL.</div></div>
+                    <div class="flex gap-2 p-3 border rounded-lg"><span class="text-lg shrink-0">📄</span><div><strong class="text-gray-800">Upload CSV</strong> — expand the <em>Upload CSV</em> panel and upload a file with <code>name</code>, <code>email</code>, <code>url</code> columns. Duplicates are skipped automatically.</div></div>
+                    <div class="flex gap-2 p-3 border rounded-lg"><span class="text-lg shrink-0">👥</span><div><strong class="text-gray-800">Import from Saved List</strong> — expand the <em>Import from Saved List</em> panel, and click any of your Recipient Lists to bulk-import all its contacts in one click. Duplicates and unsubscribed contacts are skipped automatically.</div></div>
+                </div>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Managing a live campaign</h3>
+                <div class="space-y-2 text-sm text-gray-600 not-prose">
+                    <div class="flex gap-2"><span class="font-semibold text-gray-700 w-28 shrink-0">Pause / Resume</span><span>Temporarily stop sending without losing progress.</span></div>
+                    <div class="flex gap-2"><span class="font-semibold text-gray-700 w-28 shrink-0">Analytics</span><span>See open rates, reply rates, and bounce counts per campaign.</span></div>
+                    <div class="flex gap-2"><span class="font-semibold text-gray-700 w-28 shrink-0">Stop Follow-ups</span><span>Stop follow-up emails for a specific recipient (e.g. they replied positively).</span></div>
+                    <div class="flex gap-2"><span class="font-semibold text-gray-700 w-28 shrink-0">Test Email</span><span>Send yourself a test before launching.</span></div>
+                </div>
+
+                <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-800 not-prose">
+                    <strong>Before launching:</strong> Make sure you have added at least one recipient and configured a sending schedule on your Email Account, otherwise emails will queue but not send.
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'inbox'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">📬 Inbox</h2>
+                <p class="text-gray-500 text-sm mb-6">The Inbox shows every email you've sent across all campaigns, and any replies that have come back. It's your single place to track conversations.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">What you'll see</h3>
+                <div class="space-y-3 text-sm text-gray-600 not-prose">
+                    <div class="flex gap-3 p-3 border rounded-lg">
+                        <span class="text-lg">📤</span>
+                        <div><strong class="text-gray-800">Sent emails</strong><br>Every outreach email sent, with recipient name, subject, and send date.</div>
+                    </div>
+                    <div class="flex gap-3 p-3 border rounded-lg">
+                        <span class="text-lg">↩️</span>
+                        <div><strong class="text-gray-800">Replies</strong><br>When someone replies to your outreach, it appears here linked to the original email thread.</div>
+                    </div>
+                    <div class="flex gap-3 p-3 border rounded-lg">
+                        <span class="text-lg">👁️</span>
+                        <div><strong class="text-gray-800">Opens</strong><br>If a recipient opened your email (loaded images), the open time is recorded.</div>
+                    </div>
+                </div>
+
+                <div class="mt-4 bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800 not-prose">
+                    <strong>Note:</strong> Open tracking only works when the recipient's email client loads images. Some clients block images by default, so opens may be under-reported — but replies are always 100% accurate.
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'recipient-lists'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">👥 Recipient Lists</h2>
+                <p class="text-gray-500 text-sm mb-6">Recipient Lists let you save and reuse groups of contacts. You build a list once, then import it into any campaign.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Creating a list</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>Click <strong>Recipient Lists → + New List</strong> and give it a name.</li>
+                    <li>Add contacts one by one using the <strong>Add Entry</strong> form, or upload a <strong>CSV file</strong> to add many at once.</li>
+                </ol>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">CSV file format</h3>
+                <div class="not-prose bg-gray-900 rounded-lg p-4 font-mono text-xs text-green-400 overflow-x-auto">
+                    name,email,url<br>
+                    John Smith,john@example.com,https://johnsmith.com<br>
+                    Sarah Jones,sarah@acme.co,https://acme.co
+                </div>
+                <p class="text-xs text-gray-400 mt-1">The first row must be the header. <code>name</code>, <code>email</code>, and <code>url</code> columns are required.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Importing into a campaign</h3>
+                <p class="text-sm text-gray-600 mb-3">There are two ways to import a list into a campaign:</p>
+                <div class="space-y-2 text-sm text-gray-600 not-prose">
+                    <div class="flex gap-2 p-3 border rounded-lg"><span class="text-lg shrink-0">📋</span><div><strong class="text-gray-800">From the list</strong> — open the Recipient List, click <strong>Import to Campaign</strong>, and choose the campaign.</div></div>
+                    <div class="flex gap-2 p-3 border rounded-lg"><span class="text-lg shrink-0">🚀</span><div><strong class="text-gray-800">From the campaign</strong> — go to your campaign's <strong>Recipients</strong> page, expand <em>Import from Saved List</em>, and click the list you want. All contacts are added instantly — duplicates and unsubscribed contacts are skipped.</div></div>
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'email-accounts'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">📧 Email Accounts</h2>
+                <p class="text-gray-500 text-sm mb-6">Email Accounts are the inboxes the tool sends <em>from</em>. You can add multiple accounts and assign a different one to each campaign.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Supported types</h3>
+                <div class="grid grid-cols-2 gap-3 not-prose text-sm">
+                    <div class="p-3 border rounded-lg"><strong>Gmail / Google Workspace</strong><br><span class="text-gray-500">Connect with your Google account via OAuth.</span></div>
+                    <div class="p-3 border rounded-lg"><strong>SMTP</strong><br><span class="text-gray-500">Use any email provider (Outlook, Yahoo, custom) with SMTP credentials.</span></div>
+                </div>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Setting a sending schedule</h3>
+                <p class="text-sm text-gray-600">Each account has a <strong>daily send limit</strong> and a <strong>sending window</strong> (e.g. 9am–5pm Mon–Fri). Emails queue up and are sent gradually within that window to avoid spam filters. You can adjust this in the account's settings.</p>
+
+                <div class="mt-4 bg-yellow-50 border border-yellow-200 rounded-lg p-4 text-sm text-yellow-800 not-prose">
+                    <strong>Best practice:</strong> Keep daily sends under 50–100 per account. Sending too many emails too fast can get your account flagged as spam. Warm up new accounts slowly.
+                </div>
+            </div>
+
+            
+            <div x-show="tab === 'users'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">👤 Users</h2>
+                <p class="text-gray-500 text-sm mb-6">Invite your team members and control what each person can access.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Roles explained</h3>
+                <div class="space-y-3 not-prose text-sm">
+                    <div class="p-4 border rounded-lg">
+                        <div class="font-semibold text-gray-800">Admin</div>
+                        <div class="text-gray-500 text-xs mt-0.5">Full access to everything, including Users, Deploy, and all other users' campaigns and templates.</div>
+                    </div>
+                    <div class="p-4 border rounded-lg">
+                        <div class="font-semibold text-gray-800">Manager</div>
+                        <div class="text-gray-500 text-xs mt-0.5">Can see and manage their own campaigns plus the campaigns of team members assigned to them.</div>
+                    </div>
+                    <div class="p-4 border rounded-lg">
+                        <div class="font-semibold text-gray-800">Member</div>
+                        <div class="text-gray-500 text-xs mt-0.5">Can only see and manage their own templates, campaigns, and recipients.</div>
+                    </div>
+                </div>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Inviting someone</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>Go to <strong>Users</strong> and click <strong>+ Invite User</strong>.</li>
+                    <li>Enter their email address and choose their role.</li>
+                    <li>They'll receive an invitation link by email. Once they accept, they can log in.</li>
+                </ol>
+            </div>
+
+            
+            <div x-show="tab === 'deploy'" x-cloak>
+                <h2 class="text-xl font-bold text-gray-800 mb-1">⚙️ Deploy</h2>
+                <p class="text-gray-500 text-sm mb-6">The Deploy page is for <strong>Admins only</strong>. It lets you push code updates from GitHub to the live server without needing any developer tools.</p>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Normal update flow</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>When your developer has pushed new changes to GitHub, the page will show <strong>"↑ Updates available"</strong>.</li>
+                    <li>Click <strong>Pull & Deploy</strong>. The tool pulls the latest code, runs any database updates, and clears caches automatically.</li>
+                    <li>When complete, the live version number updates and history shows <strong>Success</strong>.</li>
+                </ol>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Deploy via ZIP (no git)</h3>
+                <ol class="space-y-2 text-sm text-gray-600 list-decimal list-inside">
+                    <li>Download the latest code as a ZIP from GitHub.</li>
+                    <li>In the <strong>Deploy via ZIP</strong> section, click the upload area and choose the ZIP file.</li>
+                    <li>Click <strong>Upload & Deploy</strong>. The server extracts the files and runs the same post-deploy steps.</li>
+                </ol>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Quick Actions</h3>
+                <div class="space-y-2 text-sm text-gray-600 not-prose">
+                    <div class="flex gap-2"><span class="font-semibold w-32 shrink-0">Cache Clear</span><span>Clears temporary data. Use if you see stale or incorrect data on pages.</span></div>
+                    <div class="flex gap-2"><span class="font-semibold w-32 shrink-0">View Clear</span><span>Resets compiled page templates. Use if pages look broken or don't reflect new changes.</span></div>
+                    <div class="flex gap-2"><span class="font-semibold w-32 shrink-0">Config Cache</span><span>Rebuilds settings cache. Use after editing the <code>.env</code> file.</span></div>
+                </div>
+
+                <h3 class="font-semibold text-gray-700 mt-6 mb-2">Follow-up Tools</h3>
+                <p class="text-sm text-gray-600 mb-2">The <strong>Send Due Follow-ups Now</strong> button manually triggers follow-up sending — useful if you are not running a cron job on your server. Click it once a day (or as often as needed) to send all follow-up emails that are due.</p>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800 not-prose">
+                    <strong>Tip:</strong> If your server supports cron jobs (cPanel → Cron Jobs), you can schedule <code>php artisan outreach:followups</code> to run automatically every hour instead of clicking manually.
+                </div>
+
+                <div class="mt-4 bg-red-50 border border-red-200 rounded-lg p-4 text-sm text-red-800 not-prose">
+                    <strong>Caution:</strong> Only click <strong>Revert</strong> if instructed by your developer. Reverting rolls back to an older version and may cause data issues.
+                </div>
+            </div>
+
+        </div>
+    </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

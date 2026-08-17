@@ -1,0 +1,206 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Edit Campaign: Collaboration Outreach 27</h1>
+                                    </div>
+            
+            <div class="max-w-2xl bg-white rounded-xl shadow p-6">
+        <form method="POST" action="https://outreach.justdigitalgurus.com/campaigns/45">
+            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="PUT">            <div class="space-y-5">
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Campaign Name</label>
+        <input type="text" name="name" value="Collaboration Outreach 27"
+               class="w-full border rounded-lg px-3 py-2 text-sm"
+               placeholder="e.g. Q2 Link Building Outreach" required>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            Send From (Email Account)
+        </label>
+                    <select name="email_account_id" class="w-full border rounded-lg px-3 py-2 text-sm">
+                <option value="">— Use default (.env SMTP) —</option>
+                                    <option value="2"
+                        selected>
+                        🟠 Team Outreach
+                        (olivia@rankboostagency.com)
+                        ★
+                        
+                    </option>
+                            </select>
+            </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Primary Email Template</label>
+        <select name="primary_template_id" class="w-full border rounded-lg px-3 py-2 text-sm" required>
+            <option value="">-- Select a primary template --</option>
+                            <option value="2" selected>
+                    Collaboration Outreach                </option>
+                            <option value="4" >
+                    Guest Post Outreach                </option>
+                            <option value="6" >
+                    Collaboration Outreach 2                </option>
+                            <option value="7" >
+                    Collaboration Outreach 3                </option>
+                    </select>
+    </div>
+
+    <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">
+            Follow-up Templates <span class="text-gray-400 font-normal">(up to 3, in order)</span>
+        </label>
+
+        
+                <div x-data="{ hasTemplate: true }"
+             class="flex items-center gap-3 mb-3">
+            <span class="text-xs text-gray-500 w-20 shrink-0">Follow-up 1</span>
+            <select name="followup_ids[]"
+                    @change="hasTemplate = $event.target.value !== ''"
+                    class="flex-1 border rounded-lg px-3 py-2 text-sm">
+                <option value="">-- None --</option>
+                                    <option value="3" selected>
+                        Collaboration Outreach - Follow Up
+                    </option>
+                            </select>
+            
+            <div class="flex items-center gap-1 shrink-0" :class="hasTemplate ? '' : 'invisible'">
+                <span class="text-xs text-gray-400">after</span>
+                <input type="number" name="followup_days[]" min="1" max="60"
+                       value="3"
+                       class="w-16 border rounded-lg px-2 py-2 text-sm text-center">
+                <span class="text-xs text-gray-400">days</span>
+            </div>
+        </div>
+                <div x-data="{ hasTemplate: false }"
+             class="flex items-center gap-3 mb-3">
+            <span class="text-xs text-gray-500 w-20 shrink-0">Follow-up 2</span>
+            <select name="followup_ids[]"
+                    @change="hasTemplate = $event.target.value !== ''"
+                    class="flex-1 border rounded-lg px-3 py-2 text-sm">
+                <option value="">-- None --</option>
+                                    <option value="3" >
+                        Collaboration Outreach - Follow Up
+                    </option>
+                            </select>
+            
+            <div class="flex items-center gap-1 shrink-0" :class="hasTemplate ? '' : 'invisible'">
+                <span class="text-xs text-gray-400">after</span>
+                <input type="number" name="followup_days[]" min="1" max="60"
+                       value="6"
+                       class="w-16 border rounded-lg px-2 py-2 text-sm text-center">
+                <span class="text-xs text-gray-400">days</span>
+            </div>
+        </div>
+                <div x-data="{ hasTemplate: false }"
+             class="flex items-center gap-3 mb-3">
+            <span class="text-xs text-gray-500 w-20 shrink-0">Follow-up 3</span>
+            <select name="followup_ids[]"
+                    @change="hasTemplate = $event.target.value !== ''"
+                    class="flex-1 border rounded-lg px-3 py-2 text-sm">
+                <option value="">-- None --</option>
+                                    <option value="3" >
+                        Collaboration Outreach - Follow Up
+                    </option>
+                            </select>
+            
+            <div class="flex items-center gap-1 shrink-0" :class="hasTemplate ? '' : 'invisible'">
+                <span class="text-xs text-gray-400">after</span>
+                <input type="number" name="followup_days[]" min="1" max="60"
+                       value="10"
+                       class="w-16 border rounded-lg px-2 py-2 text-sm text-center">
+                <span class="text-xs text-gray-400">days</span>
+            </div>
+        </div>
+        
+            </div>
+</div>
+            <div class="flex gap-3 mt-6">
+                <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">Save Changes</button>
+                <a href="https://outreach.justdigitalgurus.com/campaigns/45" class="px-5 py-2 rounded-lg border text-gray-600 hover:bg-gray-50">Cancel</a>
+            </div>
+        </form>
+    </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

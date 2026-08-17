@@ -1,0 +1,752 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    </head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">Recipient Lists</h1>
+                                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/create"
+           class="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm hover:bg-indigo-700">
+            + New List
+        </a>
+                                    </div>
+            
+            <div class="bg-white rounded-xl shadow overflow-hidden">
+            <table class="w-full text-sm">
+                <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
+                    <tr>
+                        <th class="px-6 py-3 text-left">List Name</th>
+                        <th class="px-6 py-3 text-left">Description</th>
+                        <th class="px-6 py-3 text-left">Recipients</th>
+                        <th class="px-6 py-3 text-left">Owner</th>
+                        <th class="px-6 py-3 text-left">Created</th>
+                        <th class="px-6 py-3 text-left">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y">
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/42"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List B3
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">23</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">2 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/42"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/42/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/42"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/41"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List B2
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">24</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">2 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/41"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/41/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/41"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/40"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List B1
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">25</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">2 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/40"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/40/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/40"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/39"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 27
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">2 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/39"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/39/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/39"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/38"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 26
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">23</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">2 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/38"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/38/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/38"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/37"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 25
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">22</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">2 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/37"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/37/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/37"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/36"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 23
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">19</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">3 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/36"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/36/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/36"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/35"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 22
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">3 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/35"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/35/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/35"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/34"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 21
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">3 weeks ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/34"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/34/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/34"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/33"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 20
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">11</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/33"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/33/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/33"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/32"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 19
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">17</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/32"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/32/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/32"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/31"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 18
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">23</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/31"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/31/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/31"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/30"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 17
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">22</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/30"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/30/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/30"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/29"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 16
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/29"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/29/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/29"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/27"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 15
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/27"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/27/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/27"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/26"
+                               class="font-medium text-indigo-600 hover:underline">
+                                Raj 4
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/26"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/26/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/26"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/25"
+                               class="font-medium text-indigo-600 hover:underline">
+                                Raj 3
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/25"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/25/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/25"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/24"
+                               class="font-medium text-indigo-600 hover:underline">
+                                Raj 2
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/24"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/24/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/24"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/23"
+                               class="font-medium text-indigo-600 hover:underline">
+                                Raj 1
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/23"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/23/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/23"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                        <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-3">
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists/22"
+                               class="font-medium text-indigo-600 hover:underline">
+                                List 14
+                            </a>
+                        </td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">
+                            —
+                        </td>
+                        <td class="px-6 py-3">
+                            <span class="font-semibold text-gray-700">20</span>
+                            <span class="text-gray-400 text-xs ml-1">contacts</span>
+                        </td>
+                        <td class="px-6 py-3 text-gray-500 text-xs">seo team</td>
+                        <td class="px-6 py-3 text-gray-400 text-xs">1 month ago</td>
+                        <td class="px-6 py-3">
+                            <div class="flex gap-3">
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/22"
+                                   class="text-indigo-600 hover:underline text-xs">Manage</a>
+                                <a href="https://outreach.justdigitalgurus.com/recipient-lists/22/edit"
+                                   class="text-gray-500 hover:underline text-xs">Edit</a>
+                                <form method="POST" action="https://outreach.justdigitalgurus.com/recipient-lists/22"
+                                      onsubmit="return confirm('Delete this list and all its entries?')">
+                                    <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off"> <input type="hidden" name="_method" value="DELETE">                                    <button class="text-red-500 hover:underline text-xs">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                                    </tbody>
+            </table>
+                            <div class="px-6 py-4 border-t"><nav role="navigation" aria-label="Pagination Navigation">
+
+        <div class="flex gap-2 items-center justify-between sm:hidden">
+
+                            <span class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-600 bg-white border border-gray-300 cursor-not-allowed leading-5 rounded-md dark:text-gray-300 dark:bg-gray-700 dark:border-gray-600">
+                    &laquo; Previous
+                </span>
+            
+                            <a href="https://outreach.justdigitalgurus.com/recipient-lists?page=2" rel="next" class="inline-flex items-center px-4 py-2 text-sm font-medium text-gray-800 bg-white border border-gray-300 leading-5 rounded-md hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-800 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-200 dark:focus:border-blue-700 dark:active:bg-gray-700 dark:active:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-900 dark:hover:text-gray-200">
+                    Next &raquo;
+                </a>
+            
+        </div>
+
+        <div class="hidden sm:flex-1 sm:flex sm:gap-2 sm:items-center sm:justify-between">
+
+            <div>
+                <p class="text-sm text-gray-700 leading-5 dark:text-gray-600">
+                    Showing
+                                            <span class="font-medium">1</span>
+                        to
+                        <span class="font-medium">20</span>
+                                        of
+                    <span class="font-medium">35</span>
+                    results
+                </p>
+            </div>
+
+            <div>
+                <span class="inline-flex rtl:flex-row-reverse shadow-sm rounded-md">
+
+                    
+                                            <span aria-disabled="true" aria-label="&amp;laquo; Previous">
+                            <span class="inline-flex items-center px-2 py-2 text-sm font-medium text-gray-500 bg-white border border-gray-300 cursor-not-allowed rounded-l-md leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-400" aria-hidden="true">
+                                <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd" />
+                                </svg>
+                            </span>
+                        </span>
+                    
+                    
+                                            
+                        
+                        
+                                                                                                                        <span aria-current="page">
+                                        <span class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-gray-200 border border-gray-300 cursor-default leading-5 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-300">1</span>
+                                    </span>
+                                                                                                                                <a href="https://outreach.justdigitalgurus.com/recipient-lists?page=2" class="inline-flex items-center px-4 py-2 -ml-px text-sm font-medium text-gray-700 bg-white border border-gray-300 leading-5 hover:text-gray-700 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-700 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:text-gray-300 dark:hover:text-gray-300 dark:active:bg-gray-700 dark:focus:border-blue-800 hover:bg-gray-100 dark:hover:bg-gray-900" aria-label="Go to page 2">
+                                        2
+                                    </a>
+                                                                                                        
+                    
+                                            <a href="https://outreach.justdigitalgurus.com/recipient-lists?page=2" rel="next" class="inline-flex items-center px-2 py-2 -ml-px text-sm font-medium text-gray-500 bg-white border border-gray-300 rounded-r-md leading-5 hover:text-gray-400 focus:outline-none focus:ring ring-gray-300 focus:border-blue-300 active:bg-gray-100 active:text-gray-500 transition ease-in-out duration-150 dark:bg-gray-800 dark:border-gray-600 dark:active:bg-gray-700 dark:focus:border-blue-800 dark:text-gray-300 dark:hover:bg-gray-900 dark:hover:text-gray-300" aria-label="Next &amp;raquo;">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                                    </span>
+            </div>
+        </div>
+    </nav>
+</div>
+                    </div>
+        </main>
+    </div>
+</div>
+
+</body>
+</html>
+

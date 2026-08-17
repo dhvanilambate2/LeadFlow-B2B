@@ -1,0 +1,634 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="csrf-token" content="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g">
+    <title>JDG Outreach Tool </title>
+    <link rel="icon" type="image/svg+xml" href="https://outreach.justdigitalgurus.com/favicon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] { display: none !important; }
+    </style>
+    <link href="https://cdn.quilljs.com/1.3.7/quill.snow.css" rel="stylesheet">
+<style>
+    [x-cloak]                    { display:none !important; }
+    .ql-editor                   { min-height:100px; font-size:13px; }
+    .ql-toolbar.ql-snow          { border-radius:8px 8px 0 0; border-color:#d1d5db; }
+    .ql-container.ql-snow        { border-radius:0 0 8px 8px; border-color:#d1d5db; }
+    .sig-preview *               { box-sizing:border-box; }
+    .sig-preview table           { border-collapse:collapse; }
+    input[type=color]            { -webkit-appearance:none; border:none; padding:0; cursor:pointer; width:28px; height:28px; }
+    input[type=color]::-webkit-color-swatch-wrapper { padding:0; }
+    input[type=color]::-webkit-color-swatch         { border:none; border-radius:4px; }
+    .tpl-card                    { transition:all .15s; cursor:pointer; }
+    .tpl-card:hover              { border-color:#6366f1 !important; box-shadow:0 0 0 2px #e0e7ff; }
+    .tpl-card.active             { border-color:#4f46e5 !important; box-shadow:0 0 0 2px #c7d2fe; }
+    .upload-zone:hover,.upload-zone.has-file { border-color:#6366f1; background:#eef2ff; }
+</style>
+</head>
+<body class="font-sans antialiased bg-gray-50 text-gray-800">
+
+<div x-data="{ sidebarOpen: false }" class="min-h-screen flex">
+
+    
+    <aside class="w-64 bg-gray-900 text-white flex flex-col shrink-0 max-md:hidden">
+        <div class="p-5 border-b border-gray-700">
+            <div class="text-xs font-semibold text-indigo-400 uppercase tracking-widest mb-0.5">JDG</div>
+            <div class="text-lg font-bold text-white tracking-wide leading-tight">Outreach Tool</div>
+        </div>
+
+        
+        
+        <nav class="flex-1 py-4 space-y-1 px-2">
+            <a href="https://outreach.justdigitalgurus.com/dashboard" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Dashboard
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/templates" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Templates
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/signatures" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700  bg-gray-700 ">
+                Signatures
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/campaigns" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Campaigns
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/inbox" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Inbox
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/recipient-lists" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Recipient Lists
+            </a>
+            <a href="https://outreach.justdigitalgurus.com/email-accounts" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Email Accounts
+            </a>
+                        <a href="https://outreach.justdigitalgurus.com/users" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 ">
+                Users
+            </a>
+                                    <div class="border-t border-gray-700 mt-2 pt-2">
+                <a href="https://outreach.justdigitalgurus.com/how-to-use" class="flex items-center gap-2 px-3 py-2 rounded hover:bg-gray-700 text-gray-300 ">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    How to Use
+                </a>
+            </div>
+        </nav>
+        <div class="p-4 border-t border-gray-700 text-sm text-gray-400">
+            <div class="font-semibold text-white">seo team</div>
+            <div class="capitalize text-xs">manager</div>
+                        <form method="POST" action="https://outreach.justdigitalgurus.com/logout" class="mt-2">
+                <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">                <button type="submit" class="text-red-400 hover:text-red-300 text-xs">Logout</button>
+            </form>
+        </div>
+    </aside>
+
+    
+    <div class="flex-1 flex flex-col min-w-0">
+        
+        <header class="bg-white border-b px-4 py-3 flex items-center md:hidden">
+            <span class="text-xs font-bold text-indigo-500 uppercase tracking-widest mr-1">JDG</span>
+            <span class="font-bold text-gray-800 text-lg">Outreach Tool</span>
+        </header>
+
+        
+                
+        <main class="flex-1 p-6">
+                            <div class="mb-6 flex items-center justify-between">
+                    <h1 class="text-2xl font-bold text-gray-800">New Signature</h1>
+                                    </div>
+            
+            <div class="max-w-5xl bg-white rounded-xl shadow p-6">
+        <form method="POST" action="https://outreach.justdigitalgurus.com/signatures"
+              enctype="multipart/form-data">
+            <input type="hidden" name="_token" value="27cJvBEVUROGKCcs9IFBISp6UiheOEqkeEW5iW7g" autocomplete="off">            <div x-data="sigBuilder(JSON.parse('{\u0022mode\u0022:\u0022builder\u0022,\u0022meta\u0022:[],\u0022initContent\u0022:\u0022\u0022,\u0022initPhotoUrl\u0022:\u0022\u0022,\u0022initLogoUrl\u0022:\u0022\u0022}'))"
+     class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+    
+    <div class="space-y-5">
+
+        
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">Signature Name</label>
+            <input type="text" name="name" value=""
+                   class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="e.g. Work Signature" required>
+        </div>
+
+        
+        <div class="flex items-center gap-2">
+            <div class="inline-flex rounded-lg border overflow-hidden text-sm">
+                <button type="button" @click="setMode('builder')"
+                        :class="editorMode==='builder' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'"
+                        class="px-4 py-2 font-medium transition">✦ Builder</button>
+                <button type="button" @click="setMode('html')"
+                        :class="editorMode==='html' ? 'bg-indigo-600 text-white' : 'bg-white text-gray-600 hover:bg-gray-50'"
+                        class="px-4 py-2 font-medium border-l transition">&lt;/&gt; HTML</button>
+            </div>
+            <span x-show="editorMode==='builder'" class="text-xs text-gray-400">Pick a template below or fill in your details</span>
+        </div>
+        <input type="hidden" name="editor_mode" :value="editorMode">
+
+        
+        <div x-show="editorMode==='builder'" class="space-y-5">
+
+            
+            <div>
+                <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">Choose a Template</p>
+                <div class="grid grid-cols-5 gap-2">
+
+                    
+                    <div class="tpl-card rounded-xl border-2 p-2 text-center"
+                         :class="m.template==='modern' ? 'active' : 'border-gray-200'"
+                         @click="applyTemplate('modern')">
+                        <div class="bg-gray-50 rounded-lg p-2 mb-2" style="height:68px;overflow:hidden;">
+                            <div class="flex gap-1 items-start">
+                                <div class="w-5 h-5 rounded-full bg-gray-300 shrink-0 mt-0.5"></div>
+                                <div class="flex-1" style="border-left:2px solid #4f46e5;padding-left:4px;">
+                                    <div class="h-1.5 bg-gray-700 rounded mb-1 w-full"></div>
+                                    <div class="h-1 bg-gray-300 rounded mb-2 w-3/4"></div>
+                                    <div class="h-1 bg-gray-200 rounded mb-0.5 w-full"></div>
+                                    <div class="h-1 bg-gray-200 rounded w-4/5"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium text-gray-700">Modern</p>
+                    </div>
+
+                    
+                    <div class="tpl-card rounded-xl border-2 p-2 text-center"
+                         :class="m.template==='classic' ? 'active' : 'border-gray-200'"
+                         @click="applyTemplate('classic')">
+                        <div class="bg-gray-50 rounded-lg p-2 mb-2" style="height:68px;overflow:hidden;">
+                            <div class="h-1.5 bg-gray-700 rounded mb-1 w-3/4 mx-auto"></div>
+                            <div class="h-1 bg-gray-400 rounded mb-2 w-1/2 mx-auto"></div>
+                            <div class="border-t border-gray-300 mb-2"></div>
+                            <div class="h-1 bg-gray-200 rounded mb-1 w-full"></div>
+                            <div class="flex justify-center gap-1 mt-1">
+                                <div class="w-3 h-3 rounded bg-blue-400"></div>
+                                <div class="w-3 h-3 rounded bg-gray-800"></div>
+                                <div class="w-3 h-3 rounded bg-pink-400"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium text-gray-700">Classic</p>
+                    </div>
+
+                    
+                    <div class="tpl-card rounded-xl border-2 p-2 text-center"
+                         :class="m.template==='card' ? 'active' : 'border-gray-200'"
+                         @click="applyTemplate('card')">
+                        <div class="bg-gray-50 rounded-lg p-2 mb-2" style="height:68px;overflow:hidden;">
+                            <div class="border border-gray-300 rounded-lg p-1.5">
+                                <div class="flex items-center gap-1.5 mb-1.5">
+                                    <div class="w-5 h-5 rounded-full bg-gray-300 shrink-0"></div>
+                                    <div>
+                                        <div class="h-1.5 bg-gray-700 rounded w-10 mb-0.5"></div>
+                                        <div class="h-1 bg-gray-300 rounded w-8"></div>
+                                    </div>
+                                </div>
+                                <div class="h-px bg-gray-200 mb-1.5"></div>
+                                <div class="h-1 bg-gray-200 rounded mb-0.5 w-full"></div>
+                                <div class="h-1 bg-gray-200 rounded w-3/4"></div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium text-gray-700">Card</p>
+                    </div>
+
+                    
+                    <div class="tpl-card rounded-xl border-2 p-2 text-center"
+                         :class="m.template==='bold' ? 'active' : 'border-gray-200'"
+                         @click="applyTemplate('bold')">
+                        <div class="rounded-lg mb-2 overflow-hidden" style="height:68px;">
+                            <div class="px-2 py-1.5 flex items-center gap-1.5" style="background:#4f46e5;">
+                                <div class="w-5 h-5 rounded-full bg-white/30 shrink-0"></div>
+                                <div>
+                                    <div class="h-1.5 bg-white rounded w-10 mb-0.5"></div>
+                                    <div class="h-1 bg-white/60 rounded w-8"></div>
+                                </div>
+                            </div>
+                            <div class="bg-white px-2 py-1.5">
+                                <div class="h-1 bg-gray-200 rounded mb-0.5 w-full"></div>
+                                <div class="h-1 bg-gray-200 rounded w-4/5"></div>
+                                <div class="flex gap-1 mt-1">
+                                    <div class="w-3 h-3 rounded bg-blue-400"></div>
+                                    <div class="w-3 h-3 rounded bg-gray-800"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-xs font-medium text-gray-700">Bold</p>
+                    </div>
+
+                    
+                    <div class="tpl-card rounded-xl border-2 p-2 text-center"
+                         :class="m.template==='minimal' ? 'active' : 'border-gray-200'"
+                         @click="applyTemplate('minimal')">
+                        <div class="bg-gray-50 rounded-lg p-2 mb-2 flex flex-col justify-center" style="height:68px;">
+                            <div class="h-1.5 bg-gray-700 rounded mb-1 w-3/4"></div>
+                            <div class="h-1 bg-gray-400 rounded mb-3 w-1/2"></div>
+                            <div class="h-1 bg-indigo-300 rounded w-2/3"></div>
+                        </div>
+                        <p class="text-xs font-medium text-gray-700">Minimal</p>
+                    </div>
+
+                </div>
+            </div>
+
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Profile Photo</label>
+                <div class="flex items-start gap-4">
+                    <div class="shrink-0 w-14 h-14 rounded-full bg-gray-100 border overflow-hidden flex items-center justify-center">
+                        <template x-if="photoPreview">
+                            <img :src="photoPreview" class="w-full h-full object-cover" alt="">
+                        </template>
+                        <template x-if="!photoPreview">
+                            <svg class="w-6 h-6 text-gray-300" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-5.33 0-8 2.67-8 4v1h16v-1c0-1.33-2.67-4-8-4z"/>
+                            </svg>
+                        </template>
+                    </div>
+                    <div class="flex-1 space-y-2">
+                        <label class="upload-zone flex items-center gap-2 w-full border-2 border-dashed border-gray-300 rounded-lg px-3 py-2 cursor-pointer transition"
+                               :class="photoFileName ? 'has-file' : ''">
+                            <svg class="w-4 h-4 text-gray-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            <span class="text-xs text-gray-500" x-text="photoFileName || 'Upload photo (PNG, JPG, GIF)'"></span>
+                            <input type="file" name="photo_file" accept="image/*" class="hidden" @change="onPhotoChange($event)">
+                        </label>
+                        <input type="url" name="photo_url" x-model="photoUrl"
+                               @input="photoPreview = photoUrl || null; updatePreview()"
+                               class="w-full border rounded-lg px-3 py-1.5 text-xs text-gray-600"
+                               placeholder="or paste image URL…">
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Full Name</label>
+                    <input type="text" name="full_name" x-model="m.fullName" @input="updatePreview()"
+                           class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="Olivia Cooper">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Job Title</label>
+                    <input type="text" name="job_title" x-model="m.title" @input="updatePreview()"
+                           class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="SEO Specialist">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Company</label>
+                <input type="text" name="company" x-model="m.company" @input="updatePreview()"
+                       class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="Rank Boost Agency">
+            </div>
+
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Phone</label>
+                    <input type="text" name="phone" x-model="m.phone" @input="updatePreview()"
+                           class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="+1 234 567 890">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Email in Signature</label>
+                    <input type="email" name="sig_email" x-model="m.email" @input="updatePreview()"
+                           class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="you@company.com">
+                </div>
+            </div>
+            <div>
+                <label class="block text-xs font-medium text-gray-600 mb-1">Website</label>
+                <input type="url" name="website" x-model="m.website" @input="updatePreview()"
+                       class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="https://yourwebsite.com">
+            </div>
+
+            
+            <div>
+                <label class="block text-xs font-medium text-gray-600 mb-2">Social Links</label>
+                <div class="space-y-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded flex items-center justify-center text-white text-xs font-bold bg-[#0077b5] shrink-0">in</span>
+                        <input type="url" name="linkedin" x-model="m.linkedin" @input="updatePreview()"
+                               class="flex-1 border rounded-lg px-3 py-1.5 text-sm" placeholder="https://linkedin.com/in/…">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded flex items-center justify-center text-white text-xs font-bold bg-black shrink-0">𝕏</span>
+                        <input type="url" name="twitter" x-model="m.twitter" @input="updatePreview()"
+                               class="flex-1 border rounded-lg px-3 py-1.5 text-sm" placeholder="https://x.com/…">
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="w-7 h-7 rounded flex items-center justify-center text-white text-xs font-bold bg-[#e4405f] shrink-0">ig</span>
+                        <input type="url" name="instagram" x-model="m.instagram" @input="updatePreview()"
+                               class="flex-1 border rounded-lg px-3 py-1.5 text-sm" placeholder="https://instagram.com/…">
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Accent Colour</label>
+                    <div class="flex items-center gap-2 border rounded-lg px-3 py-2">
+                        <input type="color" name="accent_color" x-model="m.accentColor" @input="updatePreview()" class="rounded cursor-pointer">
+                        <span class="text-xs text-gray-500 font-mono" x-text="m.accentColor"></span>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-600 mb-1">Company Logo URL</label>
+                    <input type="url" name="logo_url" x-model="m.logoUrl" @input="updatePreview()"
+                           class="w-full border rounded-lg px-3 py-2 text-sm" placeholder="https://…/logo.png">
+                </div>
+            </div>
+
+            <input type="hidden" name="template" :value="m.template">
+        </div>
+
+        
+        <div x-show="editorMode==='html'" x-cloak class="space-y-3">
+            <div class="flex items-center justify-between">
+                <label class="text-sm font-medium text-gray-700">Signature HTML</label>
+                <div class="flex text-xs rounded-lg border overflow-hidden">
+                    <button type="button" @click="htmlSubMode='visual'"
+                            :class="htmlSubMode==='visual' ? 'bg-gray-800 text-white' : 'bg-white text-gray-500'"
+                            class="px-3 py-1.5 transition">Visual</button>
+                    <button type="button" @click="htmlSubMode='raw'"
+                            :class="htmlSubMode==='raw' ? 'bg-gray-800 text-white' : 'bg-white text-gray-500'"
+                            class="px-3 py-1.5 border-l transition">&lt;/&gt; Raw</button>
+                </div>
+            </div>
+            <div x-show="htmlSubMode==='visual'">
+                <div id="sigEditor" class="bg-white"></div>
+            </div>
+            <div x-show="htmlSubMode==='raw'" x-cloak>
+                <textarea id="sigHtmlArea" rows="10"
+                          class="w-full border rounded-lg px-3 py-2 text-xs font-mono leading-relaxed resize-y"
+                          placeholder="<table>…</table>"
+                          @input="onRawHtml($event.target.value)"
+                          x-model="rawHtml"></textarea>
+            </div>
+        </div>
+
+        <input type="hidden" name="content" id="sigContent" value="">
+
+        
+        <div class="flex items-center gap-2 pt-1">
+            <input type="checkbox" name="is_default" id="isDefault" value="1"
+                                      class="rounded border-gray-300 text-indigo-600">
+            <label for="isDefault" class="text-sm text-gray-700">Set as default signature</label>
+        </div>
+    </div>
+
+    
+    <div class="lg:sticky lg:top-6 self-start">
+        <div class="rounded-xl border bg-gray-50 overflow-hidden shadow-sm">
+            <div class="px-4 py-2.5 border-b bg-white flex items-center justify-between">
+                <span class="text-xs font-semibold text-gray-500 uppercase tracking-wide">Live Preview</span>
+                <span class="text-xs text-gray-400 italic">Updates as you type</span>
+            </div>
+            <div class="p-4">
+                <div class="bg-white rounded-lg border shadow-sm px-5 py-4 min-h-[220px] sig-preview">
+                    <p class="text-sm text-gray-400 mb-2 italic">Hi [Recipient],</p>
+                    <p class="text-sm text-gray-400 mb-2">I came across your page and thought it was a great fit for a collaboration.</p>
+                    <p class="text-sm text-gray-400 mb-4">Looking forward to your response!</p>
+                    <p class="text-sm text-gray-400 mb-3">Best,</p>
+                    <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e5e7eb;">
+                        <div id="sigLivePreview" x-html="previewHtml"></div>
+                        <template x-if="!previewHtml">
+                            <p class="text-xs text-gray-300 italic">Your signature will appear here…</p>
+                        </template>
+                    </div>
+                </div>
+            </div>
+            <p class="px-4 pb-3 text-xs text-gray-400">Rendered at the bottom of every outreach email.</p>
+        </div>
+    </div>
+</div>
+
+            <div class="flex gap-3 mt-6">
+                <button type="submit" class="bg-indigo-600 text-white px-5 py-2 rounded-lg hover:bg-indigo-700">Save Signature</button>
+                <a href="https://outreach.justdigitalgurus.com/signatures" class="px-5 py-2 rounded-lg border text-gray-600 hover:bg-gray-50">Cancel</a>
+            </div>
+        </form>
+    </div>
+        </main>
+    </div>
+</div>
+
+<script src="https://cdn.quilljs.com/1.3.7/quill.min.js"></script>
+<script>
+/* ── Template accent colours ─────────────────────────────── */
+const TPL_COLORS = { modern:'#4f46e5', classic:'#1d4ed8', card:'#0f766e', bold:'#7c3aed', minimal:'#111827' };
+
+function sigBuilder(cfg) {
+    return {
+        editorMode:    cfg.mode || 'builder',
+        htmlSubMode:   'visual',
+        quill:         null,
+        rawHtml:       cfg.initContent || '',
+        previewHtml:   '',
+        photoPreview:  cfg.initPhotoUrl || cfg.meta?.photoUrl || null,
+        photoFileName: '',
+        photoUrl:      cfg.initPhotoUrl || cfg.meta?.photoUrl || '',
+
+        m: {
+            template:    cfg.meta?.template    || 'modern',
+            fullName:    cfg.meta?.fullName    || '',
+            title:       cfg.meta?.title       || '',
+            company:     cfg.meta?.company     || '',
+            phone:       cfg.meta?.phone       || '',
+            email:       cfg.meta?.email       || '',
+            website:     cfg.meta?.website     || '',
+            accentColor: cfg.meta?.accentColor || '#4f46e5',
+            linkedin:    cfg.meta?.linkedin    || '',
+            twitter:     cfg.meta?.twitter     || '',
+            instagram:   cfg.meta?.instagram   || '',
+            logoUrl:     cfg.meta?.logoUrl     || cfg.initLogoUrl || '',
+        },
+
+        init() {
+            this.quill = new Quill('#sigEditor', {
+                theme: 'snow',
+                modules: { toolbar: [['bold','italic','underline'],[{color:[]}],['link'],['clean']] }
+            });
+            if (cfg.initContent) {
+                this.quill.clipboard.dangerouslyPasteHTML(cfg.initContent);
+                this.rawHtml = cfg.initContent;
+            }
+            this.quill.on('text-change', () => {
+                this.rawHtml = this.quill.root.innerHTML;
+                if (this.editorMode === 'html') {
+                    this.previewHtml = this.rawHtml;
+                    document.getElementById('sigContent').value = this.rawHtml;
+                }
+            });
+            this.updatePreview();
+
+            const form = document.getElementById('sigContent')?.closest('form');
+            if (form) {
+                form.addEventListener('submit', () => {
+                    if (this.editorMode === 'html') {
+                        document.getElementById('sigContent').value =
+                            this.htmlSubMode === 'raw' ? this.rawHtml : this.quill.root.innerHTML;
+                    }
+                    // builder: content generated server-side
+                });
+            }
+        },
+
+        setMode(mode) { this.editorMode = mode; this.updatePreview(); },
+
+        applyTemplate(tpl) {
+            this.m.template    = tpl;
+            this.m.accentColor = TPL_COLORS[tpl] || '#4f46e5';
+            this.updatePreview();
+        },
+
+        updatePreview() {
+            this.previewHtml = this.editorMode === 'builder'
+                ? this.generateHtml()
+                : this.rawHtml;
+        },
+
+        onPhotoChange(e) {
+            const f = e.target.files[0];
+            if (!f) return;
+            this.photoFileName = f.name;
+            const r = new FileReader();
+            r.onload = ev => { this.photoPreview = ev.target.result; this.updatePreview(); };
+            r.readAsDataURL(f);
+        },
+
+        onRawHtml(val) {
+            this.rawHtml = val;
+            this.previewHtml = val;
+            document.getElementById('sigContent').value = val;
+        },
+
+        /* ── HTML generators per template ──────────────────── */
+        generateHtml() {
+            switch (this.m.template) {
+                case 'classic': return this.tplClassic();
+                case 'card':    return this.tplCard();
+                case 'bold':    return this.tplBold();
+                case 'minimal': return this.tplMinimal();
+                default:        return this.tplModern();
+            }
+        },
+
+        /* T1 – Modern: circle photo left + accent divider */
+        tplModern() {
+            const m = this.m, a = m.accentColor, p = this.photoPreview || this.photoUrl;
+            let h = '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,sans-serif;font-size:13px;color:#333;line-height:1.5;"><tr>';
+            if (p) h += `<td style="padding-right:14px;vertical-align:top;width:86px;"><img src="${p}" width="76" height="76" style="display:block;border-radius:38px;object-fit:cover;" alt=""></td>`;
+            h += `<td style="vertical-align:top;border-left:3px solid ${a};padding-left:13px;">`;
+            if (m.fullName) h += `<p style="margin:0 0 2px;font-size:15px;font-weight:700;color:#111;">${this.esc(m.fullName)}</p>`;
+            const sub = [m.title,m.company].filter(Boolean).join(' · ');
+            if (sub) h += `<p style="margin:0 0 8px;font-size:11px;color:#777;">${this.esc(sub)}</p>`;
+            h += this.contactLines(m, a);
+            h += this.socialBadges(m);
+            if (m.logoUrl) h += `<img src="${m.logoUrl}" style="max-height:32px;margin-top:6px;display:block;" alt="">`;
+            h += '</td></tr></table>';
+            return h;
+        },
+
+        /* T2 – Classic: no photo, horizontal rule */
+        tplClassic() {
+            const m = this.m, a = m.accentColor;
+            let h = '<table cellpadding="0" cellspacing="0" border="0" style="font-family:Georgia,serif;font-size:13px;color:#333;line-height:1.5;"><tr><td style="min-width:240px;">';
+            if (m.fullName) h += `<p style="margin:0 0 1px;font-size:16px;font-weight:700;color:#111;">${this.esc(m.fullName)}</p>`;
+            const sub = [m.title,m.company].filter(Boolean).join(' &nbsp;·&nbsp; ');
+            if (sub) h += `<p style="margin:0 0 8px;font-size:12px;color:#666;font-style:italic;">${sub}</p>`;
+            h += `<hr style="border:0;border-top:1px solid #d1d5db;margin:0 0 8px;">`;
+            const parts = [];
+            if (m.phone)   parts.push(`<span>&#128222;&nbsp;${this.esc(m.phone)}</span>`);
+            if (m.email)   parts.push(`<a href="mailto:${m.email}" style="color:${a};text-decoration:none;">&#9993;&nbsp;${this.esc(m.email)}</a>`);
+            if (m.website) parts.push(`<a href="${m.website}" style="color:${a};text-decoration:none;">&#127758;&nbsp;${this.esc(m.website.replace(/^https?:\/\//,''))}</a>`);
+            if (parts.length) h += `<p style="margin:0 0 8px;font-size:12px;">${parts.join('&nbsp;&nbsp;|&nbsp;&nbsp;')}</p>`;
+            h += this.socialBadges(m);
+            if (m.logoUrl) h += `<img src="${m.logoUrl}" style="max-height:32px;margin-top:6px;display:block;" alt="">`;
+            h += '</td></tr></table>';
+            return h;
+        },
+
+        /* T3 – Card: bordered box, photo inside */
+        tplCard() {
+            const m = this.m, a = m.accentColor, p = this.photoPreview || this.photoUrl;
+            let h = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,sans-serif;font-size:13px;color:#333;border:1px solid #e5e7eb;border-radius:10px;line-height:1.5;"><tr>`;
+            h += `<td style="padding:14px 16px;vertical-align:top;">`;
+            h += `<table cellpadding="0" cellspacing="0" border="0"><tr>`;
+            if (p) h += `<td style="padding-right:12px;vertical-align:top;"><img src="${p}" width="64" height="64" style="display:block;border-radius:32px;object-fit:cover;" alt=""></td>`;
+            h += `<td style="vertical-align:top;">`;
+            if (m.fullName) h += `<p style="margin:0 0 2px;font-size:15px;font-weight:700;color:#111;">${this.esc(m.fullName)}</p>`;
+            if (m.title||m.company) h += `<p style="margin:0 0 0;font-size:11px;color:${a};">${this.esc([m.title,m.company].filter(Boolean).join(' · '))}</p>`;
+            h += `</td></tr></table>`;
+            h += `<hr style="border:0;border-top:1px solid #e5e7eb;margin:10px 0;">`;
+            h += this.contactLines(m, a);
+            h += this.socialBadges(m);
+            if (m.logoUrl) h += `<img src="${m.logoUrl}" style="max-height:28px;margin-top:6px;display:block;" alt="">`;
+            h += '</td></tr></table>';
+            return h;
+        },
+
+        /* T4 – Bold: accent header band */
+        tplBold() {
+            const m = this.m, a = m.accentColor, p = this.photoPreview || this.photoUrl;
+            let h = `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,sans-serif;font-size:13px;color:#333;line-height:1.5;border-radius:8px;overflow:hidden;">`;
+            // Header band
+            h += `<tr style="background:${a};">`;
+            h += `<td style="padding:10px 14px;" colspan="2">`;
+            h += `<table cellpadding="0" cellspacing="0" border="0"><tr>`;
+            if (p) h += `<td style="padding-right:10px;"><img src="${p}" width="48" height="48" style="display:block;border-radius:24px;object-fit:cover;border:2px solid rgba(255,255,255,.4);" alt=""></td>`;
+            h += `<td style="vertical-align:middle;">`;
+            if (m.fullName) h += `<p style="margin:0 0 1px;font-size:14px;font-weight:700;color:#fff;">${this.esc(m.fullName)}</p>`;
+            const sub = [m.title,m.company].filter(Boolean).join(' · ');
+            if (sub) h += `<p style="margin:0;font-size:11px;color:rgba(255,255,255,.8);">${this.esc(sub)}</p>`;
+            h += `</td></tr></table></td></tr>`;
+            // Body
+            h += `<tr><td style="padding:10px 14px;background:#f8fafc;">`;
+            h += this.contactLines(m, a);
+            h += this.socialBadges(m);
+            if (m.logoUrl) h += `<img src="${m.logoUrl}" style="max-height:28px;margin-top:6px;display:block;" alt="">`;
+            h += '</td></tr></table>';
+            return h;
+        },
+
+        /* T5 – Minimal: just text, no icons */
+        tplMinimal() {
+            const m = this.m, a = m.accentColor;
+            let h = `<p style="font-family:Arial,sans-serif;margin:0 0 2px;font-size:14px;font-weight:700;color:#111;">${this.esc(m.fullName||'')}</p>`;
+            const sub = [m.title,m.company].filter(Boolean).join(' · ');
+            if (sub) h += `<p style="font-family:Arial,sans-serif;margin:0 0 6px;font-size:12px;color:#666;">${this.esc(sub)}</p>`;
+            const parts = [];
+            if (m.phone)   parts.push(this.esc(m.phone));
+            if (m.email)   parts.push(`<a href="mailto:${m.email}" style="color:${a};text-decoration:none;">${this.esc(m.email)}</a>`);
+            if (m.website) parts.push(`<a href="${m.website}" style="color:${a};text-decoration:none;">${this.esc(m.website.replace(/^https?:\/\//,''))}</a>`);
+            if (parts.length) h += `<p style="font-family:Arial,sans-serif;margin:0;font-size:12px;color:#555;">${parts.join(' &nbsp;·&nbsp; ')}</p>`;
+            return h;
+        },
+
+        /* ── Shared helpers ──────────────────────────────── */
+        contactLines(m, a) {
+            let h = '';
+            if (m.phone)   h += `<p style="margin:0 0 3px;font-size:12px;">&#128222;&nbsp;${this.esc(m.phone)}</p>`;
+            if (m.email)   h += `<p style="margin:0 0 3px;font-size:12px;">&#9993;&nbsp;<a href="mailto:${m.email}" style="color:${a};text-decoration:none;">${this.esc(m.email)}</a></p>`;
+            if (m.website) h += `<p style="margin:0 0 8px;font-size:12px;">&#127758;&nbsp;<a href="${m.website}" style="color:${a};text-decoration:none;">${this.esc(m.website.replace(/^https?:\/\//,''))}</a></p>`;
+            return h;
+        },
+
+        socialBadges(m) {
+            const s = [];
+            if (m.linkedin)  s.push({ url:m.linkedin,  l:'in',        bg:'#0077b5' });
+            if (m.twitter)   s.push({ url:m.twitter,   l:'&#120143;', bg:'#000' });
+            if (m.instagram) s.push({ url:m.instagram, l:'ig',        bg:'#e4405f' });
+            if (!s.length) return '';
+            let h = '<p style="margin:0 0 6px;">';
+            for (const x of s)
+                h += `<a href="${x.url}" style="display:inline-block;margin-right:4px;background:${x.bg};color:#fff;font-size:10px;font-weight:700;padding:3px 8px;border-radius:3px;text-decoration:none;">${x.l}</a>`;
+            return h + '</p>';
+        },
+
+        esc(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; },
+    };
+}
+</script>
+</body>
+</html>
+
